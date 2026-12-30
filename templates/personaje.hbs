@@ -1,7 +1,7 @@
 <div class="plth-pagina">
-  <header class="plth-escena {{#if muerto}}muerto{{/if}} {{#if bajo}}hundido{{/if}}">
-    <div class="plth-ciudad" aria-hidden="true"></div>
-    <div class="plth-mar" style="--marea:{{marea}}" aria-hidden="true"><i></i></div>
+  <div class="plth-lugar" aria-hidden="true"></div>
+  <header class="plth-escena {{#if muerto}}muerto{{/if}}">
+    <div class="plth-mar" style="--marea:{{marea}}" aria-hidden="true"></div>
     <button type="button" class="plth-retrato {{#if glifo}}glifo{{/if}}" data-action="elegirImagen" aria-label="{{plt "Cambiar el retrato" "Change the portrait"}}"><img src="{{retrato}}" alt="{{actor.name}}"></button>
     <div class="plth-rotulo">
       <input class="plth-nombre-pj" style="--n:{{actor.name.length}}" type="text" name="name" value="{{actor.name}}" aria-label="{{plt "Nombre" "Name"}}" {{#unless editable}}disabled{{/unless}}>
@@ -28,15 +28,14 @@
   {{#if sinCrear}}<aside class="plth-aviso"><p>{{plt "Esta hoja está en blanco. Elige un libreto, tira en sus tablas y sal con un héroe listo para jugar." "This sheet is blank. Pick a playbook, roll on its tables and come out with a hero ready to play."}}</p><button type="button" data-action="crear"><i class="fa-solid fa-scroll" inert></i> {{plt "Crear personaje" "Create character"}}</button></aside>{{/if}}
   {{#if moribundo}}<aside class="plth-aviso grave"><p><strong>{{#if estable}}{{plt "Estabilizado a las puertas de la muerte." "Stabilised at death's door."}}{{else}}{{plt "Moribundo: pierde 1 PG por ronda y muere a −10." "Dying: loses 1 HP per round and dies at −10."}}{{/if}}</strong></p>{{#unless estable}}{{#each muerte}}<button type="button" data-action="muerte" data-que="{{que}}"><i class="{{icono}}" inert></i> {{texto}}</button>{{/each}}{{/unless}}</aside>{{/if}}
   {{#if s.sube}}<aside class="plth-aviso bueno"><p>{{plt "Tiene experiencia para subir de nivel." "Has enough experience to gain a level."}}</p><button type="button" data-action="subir"><i class="fa-solid fa-angles-up" inert></i> {{plt "Subir de nivel" "Gain a level"}}</button></aside>{{/if}}
+  <section class="plth-sondas" data-seccion="atributos" aria-label="{{plt "Atributos" "Abilities"}}">
+    <ul>{{#each atributos}}<li style="--v:{{valor}}"><button type="button" data-action="atributo" data-k="{{k}}" data-tooltip="{{pista}}"><b class="{{#if cambiado}}cambiado{{/if}}">{{valor}}</b><span>{{n}}</span><em>{{mod}}</em></button>{{#if ../edicion}}<input type="number" name="system.atributos.{{k}}" value="{{base}}" min="1" aria-label="{{n}}">{{/if}}</li>{{/each}}</ul>
+    <p class="plth-pista">{{#if alto}}{{plt "Tira 1d20 y suma: 12 o más." "Roll 1d20 and add: 12 or more."}}{{else}}{{plt "Tira 1d20: igual o menos." "Roll 1d20: equal or under."}}{{/if}} {{plt "Mayús para tirar sin preguntar." "Shift to roll without asking."}}</p>
+  </section>
   {{> "systems/porlastierrashundidas/templates/parte-estados.hbs"}}
 
   <div class="plth-cuerpo">
     <div class="plth-col">
-      <section data-seccion="atributos">
-        <h2>{{plt "Atributos" "Abilities"}}</h2>
-        <ul class="plth-ats">{{#each atributos}}<li><button type="button" data-action="atributo" data-k="{{k}}" data-tooltip="{{pista}}"><img src="{{img}}" alt=""><span>{{n}}</span><b class="{{#if cambiado}}cambiado{{/if}}">{{valor}}</b><em>{{mod}}</em></button>{{#if ../edicion}}<input type="number" name="system.atributos.{{k}}" value="{{base}}" min="1" aria-label="{{n}}">{{/if}}</li>{{/each}}</ul>
-        <p class="plth-pista">{{#if alto}}{{plt "Tira 1d20 y suma: 12 o más." "Roll 1d20 and add: 12 or more."}}{{else}}{{plt "Tira 1d20: igual o menos." "Roll 1d20: equal or under."}}{{/if}} {{plt "Mayús para tirar sin preguntar." "Shift to roll without asking."}}</p>
-      </section>
       <section>
         <h2>{{plt "Salvaciones" "Saving throws"}}</h2>
         <div class="plth-salvas">{{#each salvaciones}}<button type="button" data-action="salvacion" data-k="{{k}}" {{#if detalle}}data-tooltip="{{detalle}}"{{/if}}><b>{{v}}</b><span>{{n}}</span></button>{{/each}}</div>

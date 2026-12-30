@@ -8,11 +8,12 @@ const { icons } = createRequire(import.meta.url)("@iconify-json/game-icons/icons
 export const TIPO_GLIFO = { arma: "broadsword", armadura: "breastplate", equipo: "knapsack", magia: "spell-book", habilidad: "skills", treta: "sword-clash", dote: "laurel-crown", aliado: "shaking-hands", estado: "hourglass" };
 PACKS.forEach(documentos);
 const desde = (o, pre, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [`${pre}-${k}`, f(v, k)]));
-const PAPEL = "#fdfefe", TINTA = "#071a3b", claro = g => [g, TINTA, PAPEL], oscuro = g => [g, PAPEL, TINTA];
+// Glifo claro sobre la tinta de la ficha: el recuadro se funde con el fondo y no compite con los datos.
+const PAPEL = "#e8f0ee", TINTA = "#071a3b", oscuro = g => [g, PAPEL, TINTA];
 const MAPA = {
-  ...Object.fromEntries([...GLIFOS].map(g => [`g-${g}`, claro(g)])), ...desde(C.HABILIDADES, "hab", (_, k) => claro(C.GLIFO_HAB[k])), ...desde(C.TRETAS, "treta", x => claro(x.g)), ...desde(TIPO_GLIFO, "tipo", claro),
+  ...Object.fromEntries([...GLIFOS].map(g => [`g-${g}`, oscuro(g)])), ...desde(C.HABILIDADES, "hab", (_, k) => oscuro(C.GLIFO_HAB[k])), ...desde(C.TRETAS, "treta", x => oscuro(x.g)), ...desde(TIPO_GLIFO, "tipo", oscuro),
   ...desde(LIBRETOS, "lib", x => oscuro(x.glifo)), ...desde(C.CLASES, "clase", x => oscuro(x.glifo)), "act-personaje": oscuro("cloak-dagger"), "act-criatura": oscuro("sea-serpent"),
-  ...desde(C.ESTADOS, "est", x => [x.g, "#fff", null]), ...desde(C.POSTURAS, "pos", x => [x.g, TINTA, null]), ...desde(C.GLIFO_ATRIBUTO, "at", g => [g, TINTA, null]), ...desde(C.RASGOS, "rasgo", x => [x.g, TINTA, null])
+  ...desde(C.ESTADOS, "est", x => [x.g, "#fff", null]), ...desde(C.POSTURAS, "pos", x => [x.g, PAPEL, null]), ...desde(C.GLIFO_ATRIBUTO, "at", g => [g, PAPEL, null]), ...desde(C.RASGOS, "rasgo", x => [x.g, PAPEL, null])
 };
 const faltan = Object.entries(MAPA).filter(([, [g]]) => !icons[g]);
 if (faltan.length) { console.error("Glifos inexistentes:", [...new Set(faltan.map(([k, [g]]) => `${k}→${g}`))].join(", ")); process.exit(1); }

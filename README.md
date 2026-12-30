@@ -24,7 +24,7 @@ Cada commit en `main` publica una versión nueva y Foundry avisa de la actualiza
 
 ## La hoja
 
-Un grabado a dos tintas, como los del manual. El mar de la cabecera **sube cuando pierdes puntos de golpe**: a 0 deja fuera solo la punta de la vela y a −10 cubre el barco entero. Bajo el agua, el grabado se ve en negativo. Los PG, la CA, la iniciativa, los ataques, la fortuna y los conjuros del día quedan siempre arriba al desplazar la hoja. Las decisiones están en [`DESIGN.md`](DESIGN.md).
+Una sola bajada: cielo, ciudad en ruinas y un mar cada vez más hondo. **El mar sube cuando pierdes puntos de golpe** y ahoga la ciudad del fondo: a 0 solo queda una franja de cielo y a −10 lo cubre todo. Los atributos son sondas: cuelgan más cuanto más valen. El retrato toma el tono de la escena y recupera sus colores al señalarlo. Los PG, la CA, la iniciativa, los ataques, la fortuna y los conjuros del día quedan siempre arriba al desplazar la hoja. Las decisiones están en [`DESIGN.md`](DESIGN.md).
 
 ![A las puertas de la muerte](docs/capturas/hoja-moribundo.jpg)
 

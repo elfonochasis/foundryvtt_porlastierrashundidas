@@ -1,6 +1,6 @@
 <div class="plth-pagina">
+  <div class="plth-lugar plth-oleaje" aria-hidden="true"></div>
   <header class="plth-escena plth-hondo {{#if muerto}}muerto{{/if}}">
-    <div class="plth-abismo" aria-hidden="true"></div>
     <button type="button" class="plth-retrato {{#if glifo}}glifo{{/if}}" data-action="elegirImagen" aria-label="{{plt "Cambiar la imagen" "Change the image"}}"><img src="{{actor.img}}" alt="{{actor.name}}"></button>
     <div class="plth-rotulo"><input class="plth-nombre-pj" style="--n:{{actor.name.length}}" type="text" name="name" value="{{actor.name}}" aria-label="{{plt "Nombre" "Name"}}" {{#unless editable}}disabled{{/unless}}><p>{{al}}, {{s.dg}}, {{s.px}} {{plt "PX" "XP"}}{{#if s.pagina}}, {{plt "pág." "p."}} {{s.pagina}}{{/if}}</p></div>
     <div class="plth-mandos">{{#if editable}}<button type="button" data-action="editar" aria-pressed="{{edicion}}" aria-label="{{plt "Editar" "Edit"}}"><i class="fa-solid {{#if edicion}}fa-check{{else}}fa-pen{{/if}}" inert></i></button><button type="button" data-action="tirarPG" data-tooltip="{{plt "Tirar los PG" "Roll hit points"}}" aria-label="{{plt "Tirar los PG" "Roll hit points"}}"><i class="fa-solid fa-dice" inert></i></button>{{/if}}</div>
