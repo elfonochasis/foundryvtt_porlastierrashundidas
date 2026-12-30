@@ -87,9 +87,9 @@
       "objeto": "Objeto"
     },
     "importar": {
-      "n": "Importar de tu manual",
+      "n": "Importar de tus PDF",
       "l": "Elegir PDF",
-      "h": "Saca de tu propio PDF los textos íntegros, los mapas y las páginas. El sistema solo trae resúmenes."
+      "h": "Saca del manual, los libretos y los mapas en PDF que tengas los textos íntegros, las escenas y las páginas. El sistema solo trae resúmenes."
     }
   }
 }

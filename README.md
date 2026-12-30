@@ -24,7 +24,7 @@ Cada commit en `main` publica una versión nueva y Foundry avisa de la actualiza
 
 ## La hoja
 
-Un grabado a dos tintas, como los del manual. La ciudad de la cabecera **se hunde cuando pierdes puntos de golpe**: a 0 el mar pasa por encima de los templos y a −10 lo cubre todo. Los PG, la CA, la iniciativa, los ataques, la fortuna y los conjuros del día quedan siempre arriba al desplazar la hoja. Las decisiones están en [`DESIGN.md`](DESIGN.md).
+Un grabado a dos tintas, como los del manual. El mar de la cabecera **sube cuando pierdes puntos de golpe**: a 0 deja fuera solo la punta de la vela y a −10 cubre el barco entero. Bajo el agua, el grabado se ve en negativo. Los PG, la CA, la iniciativa, los ataques, la fortuna y los conjuros del día quedan siempre arriba al desplazar la hoja. Las decisiones están en [`DESIGN.md`](DESIGN.md).
 
 ![A las puertas de la muerte](docs/capturas/hoja-moribundo.jpg)
 
@@ -72,13 +72,14 @@ En español y en inglés; solo ves los de tu lengua. 9 trucos, 60 conjuros y 54 
 
 En los ajustes del sistema: dotes, posturas de combate, dos armas, +5 de fortuna, tres salvaciones, tirar siempre alto y mejoras a los niveles 3 y 7. Vienen apagadas.
 
-## Textos y mapas de tu manual
+## Textos y mapas de tus PDF
 
-El sistema no reparte la prosa del manual, sus ilustraciones ni sus mapas. Si tienes el PDF en español, en **Configurar ajustes → Por las Tierras Hundidas → Importar de tu manual** se sacan de él, en tu ordenador:
+El sistema no reparte la prosa del manual, sus ilustraciones ni sus mapas. Si tienes los PDF en español, en **Configurar ajustes → Por las Tierras Hundidas → Importar de tus PDF** eliges uno o varios a la vez (el manual, los trece libretos sueltos, los mapas) y se saca de ellos, en tu ordenador:
 
 - el texto íntegro de la magia, las dotes, los objetos mágicos y las criaturas, que aparece en su ficha;
-- los dos mapas, como escenas;
-- si quieres, el manual entero como diarios. El bestiario y los packs de escenario quedan solo para el director.
+- la presentación de cada libreto y la redacción de sus tablas, que aparecen al crear el personaje y pasan a su historia. Sirven tanto el manual como los libretos sueltos;
+- los mapas, como escenas: los dos del manual y los sueltos, con texto o sin él. La escena toma el nombre del archivo;
+- si quieres, las páginas del manual y de los libretos como diarios. El bestiario y los packs de escenario quedan solo para el director.
 
 ## Cómo resuelve el sistema lo que el manual deja abierto
 

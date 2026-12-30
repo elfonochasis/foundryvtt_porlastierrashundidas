@@ -3,6 +3,7 @@ import * as C from "./config.mjs";
 import * as R from "./reglas.mjs";
 import { leer, LIBRETOS } from "./libretos.mjs";
 import { indice, itemHabilidad, itemTreta } from "./descanso.mjs";
+import { textoDeLibreto } from "./manual.mjs";
 import { avisa, confirma, miPersonaje, nota, tira } from "./tarjetas.mjs";
 const { ID, RUTA, t, L } = C, { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const ATS = Object.keys(C.ATRIBUTOS);
@@ -16,7 +17,7 @@ export function montar(clave, r, el = {}, amigo = "") {
     f.a.push(...x.a); f.t.push(...x.t); f.m.push(...x.m); f.p += x.p; if (x.amigo) f.amigo = x.amigo; if (x.lealtad) f.lealtad = x.lealtad;
   };
   mete(b.da, "da");
-  b.tablas.forEach((tb, i) => { const fila = tb.filas[r[i]]; if (!fila) return; mete(fila[1], i); f.historia.push({ q: L(tb.q), r: L(fila[0]) }); if (fila[2]) (fila[3] === "aliado" ? f.aliados : f.cosas).push(L(fila[2])); });
+  b.tablas.forEach((tb, i) => { const fila = tb.filas[r[i]]; if (!fila) return; mete(fila[1], i); f.historia.push({ q: L(tb.q), r: textoDeLibreto(clave, i, r[i]) || L(fila[0]) }); if (fila[2]) (fila[3] === "aliado" ? f.aliados : f.cosas).push(L(fila[2])); });
   if (amigo) f.at[amigo] += 1;
   for (const k of ATS) f.at[k] = Math.min(19, f.at[k]); // el tope inicial es 19 (54)
   f.m = [...new Set(f.m)];
@@ -53,14 +54,14 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
     const f = this.ficha(), c = f.clase === "medida" ? R.clase({ clase: "medida", medida: this.actor.system.medida }) : C.CLASES[f.clase], habs = C.opciones(C.HABILIDADES), dotes = C.ajuste("dotes") || f.b.campeon ? await indice("dotes") : [], magias = await indice("magia"), nm = Object.fromEntries(magias.map(m => [m.system.clave, m.name]));
     const buenas = dotes.filter(d => d.type === "dote"), faltan = this.modo === "libreto" ? this.r.filter(x => x === null).length : this.dados.length ? 0 : 1;
     Object.assign(ctx, {
-      f, titulo: this.modo === "libreto" ? L(f.b.n) : t("Método rápido", "Quick method"), origen: L(f.b.origen) ?? "", img: C.icono(this.libreto ? `lib-${this.libreto}` : `clase-${C.CLASES[f.clase] ? f.clase : "guerrero"}`), pag: this.modo === "libreto" ? f.b.pag : 11, faltan, listo: !faltan && f.elige.every(e => e.valor),
+      f, titulo: this.modo === "libreto" ? L(f.b.n) : t("Método rápido", "Quick method"), origen: L(f.b.origen) ?? "", intro: this.modo === "libreto" ? textoDeLibreto(this.libreto) : "", img: C.icono(this.libreto ? `lib-${this.libreto}` : `clase-${C.CLASES[f.clase] ? f.clase : "guerrero"}`), pag: this.modo === "libreto" ? f.b.pag : 11, faltan, listo: !faltan && f.elige.every(e => e.valor),
       atributos: ATS.map(k => ({ k, n: L(C.ATRIBUTOS[k]), a: L(C.ABREV[k]), v: f.at[k], mod: R.signo(R.mod(f.at[k])) })), clase: L(c.n), dg: c.dg,
       habilidades: Object.entries(f.h.reduce((m, h) => ({ ...m, [h]: (m[h] ?? 0) + 2 }), {})).map(([k, n]) => `${habs[k] ?? k} +${n}`), armas: f.a.map(a => `${t("Especialista", "Specialist")}: ${L(C.ARMAS_TIPO[a])}`), tretas: f.t.map(k => L(C.TRETAS[k].n)), hayArmas: f.a.length + f.t.length > 0, magias: f.m.map(k => nm[k] ?? k), equipo: f.b.equipo.split(" ").filter(Boolean).map(k => (k === "eleccion" ? L(C.ARMAS_TIPO[this.v.arma]) || t("Arma a tu elección", "Weapon of your choice") : k === "especializada" ? L(C.ARMAS_TIPO[f.a[0]]) : L(C.ARMAS_TIPO[k]) || { cota: t("Cota de mallas", "Chain mail"), coraza: t("Mallas y placa pectoral", "Mail and breastplate"), cuero: t("Cuero o pieles", "Leather or hides") }[k])).filter(Boolean),
       hayArma: f.b.equipo.includes("eleccion"), armasTipo: C.opciones(C.ARMAS_TIPO), atsAmigo: { "": t("Nadie todavía", "No one yet"), ...C.opciones(C.ATRIBUTOS) }, amigoDa: f.amigo ? L(C.ATRIBUTOS[f.amigo]) : "",
       elige: f.elige.map(e => ({ ...e, label: e.tipo === "oficio" ? t("Habilidad de oficio", "Trade skill") : t("Habilidad de conocimiento", "Knowledge skill"), op: { "": "...", ...habs } })), niveles: { 2: t("Nivel 2, con 2500 PX", "Level 2, with 2,500 XP"), 1: t("Nivel 1, con 0 PX", "Level 1, with 0 XP") },
       dotes: buenas.length ? { "": t("Ninguna", "None"), ...Object.fromEntries(buenas.filter(d => (f.b.dotes[0] === "*alineamiento" ? d.system.grupo === "alineamiento" : true)).sort((a, b) => f.b.dotes.includes(b.system.clave) - f.b.dotes.includes(a.system.clave)).map(d => [d.uuid, f.b.dotes.includes(d.system.clave) ? `★ ${d.name}` : d.name])) } : null
     });
-    if (this.modo === "libreto") ctx.tablas = f.b.tablas.map((tb, i) => ({ i, n: i + 1, q: L(tb.q), d: tb.filas.length, valor: this.r[i] ?? "", op: { "": t("Tira o elige", "Roll or choose"), ...Object.fromEntries(tb.filas.map((x, n) => [n, `${n + 1}. ${L(x[0])}`])) }, da: this.r[i] === null ? "" : describe(tb.filas[this.r[i]], habs, nm) }));
+    if (this.modo === "libreto") ctx.tablas = f.b.tablas.map((tb, i) => ({ i, n: i + 1, q: L(tb.q), d: tb.filas.length, valor: this.r[i] ?? "", op: { "": t("Tira o elige", "Roll or choose"), ...Object.fromEntries(tb.filas.map((x, n) => [n, `${n + 1}. ${L(x[0])}`])) }, texto: this.r[i] === null ? "" : textoDeLibreto(this.libreto, i, this.r[i]), da: this.r[i] === null ? "" : describe(tb.filas[this.r[i]], habs, nm) }));
     else Object.assign(ctx, { clases: { ...C.opciones(Object.fromEntries(Object.entries(C.CLASES).filter(([k]) => ["guerrero", "picaro", "mago"].includes(k)))), medida: t("A medida (se define en la hoja)", "Custom (set on the sheet)") }, tiradas: this.dados, asigna: ATS.map(k => ({ k, n: L(C.ATRIBUTOS[k]), valor: this.reparto[k], op: Object.fromEntries(this.dados.map((d, i) => [i, d])) })), habs: { "": "...", ...habs }, tretasTodas: C.opciones(C.TRETAS), con: { arma: c.rasgos.includes("arma"), tretas: c.rasgos.includes("tretas"), mas: c.rasgos.includes("habilidoso") },
       casillas: [["truco", 2], ["conjuro", 2], ["ritual", 1]].filter(([k]) => c.magia.includes(k)).flatMap(([k, n]) => Array.from({ length: n }, (_, i) => ({ tipo: k, n: `${L(C.MAGIAS[k])} ${n > 1 ? i + 1 : ""}` }))).map((x, i) => ({ ...x, id: `m${i}`, valor: this.v[`m${i}`] ?? "", op: { "": "...", ...Object.fromEntries(magias.filter(m => m.system.tipo === x.tipo && (x.tipo !== "ritual" || m.system.nivel <= 1)).map(m => [m.system.clave, m.name])) } })) });
     return ctx;

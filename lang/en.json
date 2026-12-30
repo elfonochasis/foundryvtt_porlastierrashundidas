@@ -87,9 +87,9 @@
       "objeto": "Item"
     },
     "importar": {
-      "n": "Import from your rulebook",
+      "n": "Import from your PDFs",
       "l": "Choose PDF",
-      "h": "Takes full texts, maps and pages from your own PDF. The system itself only ships summaries."
+      "h": "Takes full texts, scenes and pages from your own rulebook, playbook and map PDFs. The system itself only ships summaries."
     }
   }
 }
