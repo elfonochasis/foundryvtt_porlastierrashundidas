@@ -1,0 +1,10 @@
+<div class="plth-chat {{clase}}">
+  <header>{{#if retrato}}<img src="{{retrato}}" alt="">{{/if}}<div><h3>{{titulo}}</h3>{{#if quien}}<p>{{quien}}</p>{{/if}}</div>{{#if dado}}<span class="plth-dado {{#if natural}}natural{{/if}}" aria-label="d20">{{dado}}</span>{{/if}}</header>
+  {{#if magia}}<p class="plth-pista">{{magia}}</p>{{/if}}
+  {{#if resultado}}<p class="plth-resultado"><strong>{{resultado}}</strong>{{#if meta}}<span>{{meta}}</span>{{/if}}</p>{{/if}}
+  {{#if desglose}}<p class="plth-pista">{{desglose}}</p>{{/if}}
+  {{#if texto}}<p>{{texto}}</p>{{/if}}
+  {{#each lineas}}<p class="plth-linea">{{{this}}}</p>{{/each}}
+  {{#if botones}}<div class="plth-botones">{{#each botones}}<button type="button" data-plth="{{accion}}" data-para="{{para}}" data-una="{{una}}" data-datos="{{datos}}"><i class="{{icono}}" inert></i> {{texto}}</button>{{/each}}</div>{{/if}}
+  {{#if pag}}<footer>{{plt "Pág." "P."}} {{pag}}</footer>{{/if}}
+</div>

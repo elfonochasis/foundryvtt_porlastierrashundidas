@@ -1,0 +1,124 @@
+<div class="plth-pagina">
+  <header class="plth-escena {{#if muerto}}muerto{{/if}} {{#if bajo}}hundido{{/if}}">
+    <div class="plth-ciudad" aria-hidden="true"></div>
+    <div class="plth-mar" style="--marea:{{marea}}" aria-hidden="true"><i></i></div>
+    <button type="button" class="plth-retrato {{#if glifo}}glifo{{/if}}" data-action="elegirImagen" aria-label="{{plt "Cambiar el retrato" "Change the portrait"}}"><img src="{{retrato}}" alt="{{actor.name}}"></button>
+    <div class="plth-rotulo">
+      <input class="plth-nombre-pj" style="--n:{{actor.name.length}}" type="text" name="name" value="{{actor.name}}" aria-label="{{plt "Nombre" "Name"}}" {{#unless editable}}disabled{{/unless}}>
+      <p>{{subtitulo}}</p>{{#if lealtad}}<p class="plth-lealtad">{{lealtad}}</p>{{/if}}
+    </div>
+    <div class="plth-mandos">
+      {{#if editable}}<button type="button" data-action="editar" aria-pressed="{{edicion}}" data-tooltip="{{plt "Editar la hoja" "Edit the sheet"}}" aria-label="{{plt "Editar la hoja" "Edit the sheet"}}"><i class="fa-solid {{#if edicion}}fa-check{{else}}fa-pen{{/if}}" inert></i></button>{{/if}}
+      <button type="button" data-action="ayudar" data-tooltip="{{plt "Ayudar a un compañero" "Help a companion"}}" aria-label="{{plt "Ayudar" "Help"}}"><i class="fa-solid fa-hands-helping" inert></i></button>
+      <button type="button" data-action="descansar" data-tooltip="{{plt "Descansar" "Rest"}}" aria-label="{{plt "Descansar" "Rest"}}"><i class="fa-solid fa-bed" inert></i></button>
+    </div>
+  </header>
+
+  <div class="plth-tira">
+    <div class="plth-pg"><span>{{plt "Puntos de golpe" "Hit points"}}</span><div><button type="button" data-action="pg" data-d="-1" aria-label="−1" data-tooltip="{{plt "Mayús: 5" "Shift: 5"}}">−</button><input type="text" inputmode="numeric" value="{{s.pg.value}}" data-relativo="system.pg.value" aria-label="{{plt "PG actuales" "Current HP"}}" data-tooltip="{{plt "Escribe -5 o +3" "Type -5 or +3"}}"><b>{{#if edicion}}<input type="number" name="system.pg.max" value="{{fuente.pg.max}}" aria-label="{{plt "PG máximos" "Maximum HP"}}">{{else}}{{s.pg.max}}{{/if}}</b><button type="button" data-action="pg" data-d="1" aria-label="+1">+</button></div></div>
+    <div class="plth-ca {{#if ca.pesada}}aviso{{/if}}" data-tooltip="{{ca.partes}}"><svg viewBox="0 0 60 66" aria-hidden="true"><path d="M3 5c9 3 18 2 27-3 9 5 18 6 27 3 2 28-4 48-27 59C7 53 1 33 3 5Z"/></svg><b>{{ca.total}}</b><span>{{plt "CA" "AC"}}</span></div>
+    <div class="plth-dato" data-tooltip="{{ini.partes}}"><b>{{ini.v}}</b><span>{{plt "Iniciativa" "Initiative"}}</span></div>
+    <div class="plth-dato"><b>{{cc}}</b><span>{{plt "Cuerpo a cuerpo" "Melee"}}</span></div>
+    <div class="plth-dato"><b>{{dist}}</b><span>{{plt "A distancia" "Ranged"}}</span></div>
+    <div class="plth-fortuna"><div>{{#each rombos}}<button type="button" class="{{#if lleno}}lleno{{/if}}" data-action="fortuna" data-n="{{n}}" aria-label="{{plt "Punto de fortuna" "Fortune point"}} {{n}}" aria-pressed="{{lleno}}"></button>{{/each}}</div><span>{{plt "Fortuna" "Fortune"}}</span></div>
+    {{#if velas}}<div class="plth-fortuna plth-velas"><div>{{#each velas}}<button type="button" class="{{#if lleno}}lleno{{/if}}" data-action="conjuro" data-n="{{n}}" aria-label="{{plt "Conjuro del día" "Daily spell"}} {{n}}" aria-pressed="{{lleno}}"></button>{{/each}}</div><span>{{plt "Conjuros hoy" "Spells today"}}</span></div>{{/if}}
+    <nav aria-label="{{plt "Secciones" "Sections"}}"><button type="button" data-action="ir" data-a="atributos">{{plt "Atributos" "Abilities"}}</button><button type="button" data-action="ir" data-a="combate">{{plt "Combate" "Combat"}}</button>{{#if esMago}}<button type="button" data-action="ir" data-a="magia">{{plt "Magia" "Magic"}}</button>{{/if}}<button type="button" data-action="ir" data-a="equipo">{{plt "Equipo" "Gear"}}</button><button type="button" data-action="ir" data-a="historia">{{plt "Historia" "Story"}}</button></nav>
+  </div>
+
+  {{#if sinCrear}}<aside class="plth-aviso"><p>{{plt "Esta hoja está en blanco. Elige un libreto, tira en sus tablas y sal con un héroe listo para jugar." "This sheet is blank. Pick a playbook, roll on its tables and come out with a hero ready to play."}}</p><button type="button" data-action="crear"><i class="fa-solid fa-scroll" inert></i> {{plt "Crear personaje" "Create character"}}</button></aside>{{/if}}
+  {{#if moribundo}}<aside class="plth-aviso grave"><p><strong>{{#if estable}}{{plt "Estabilizado a las puertas de la muerte." "Stabilised at death's door."}}{{else}}{{plt "Moribundo: pierde 1 PG por ronda y muere a −10." "Dying: loses 1 HP per round and dies at −10."}}{{/if}}</strong></p>{{#unless estable}}{{#each muerte}}<button type="button" data-action="muerte" data-que="{{que}}"><i class="{{icono}}" inert></i> {{texto}}</button>{{/each}}{{/unless}}</aside>{{/if}}
+  {{#if s.sube}}<aside class="plth-aviso bueno"><p>{{plt "Tiene experiencia para subir de nivel." "Has enough experience to gain a level."}}</p><button type="button" data-action="subir"><i class="fa-solid fa-angles-up" inert></i> {{plt "Subir de nivel" "Gain a level"}}</button></aside>{{/if}}
+  {{> "systems/porlastierrashundidas/templates/parte-estados.hbs"}}
+
+  <div class="plth-cuerpo">
+    <div class="plth-col">
+      <section data-seccion="atributos">
+        <h2>{{plt "Atributos" "Abilities"}}</h2>
+        <ul class="plth-ats">{{#each atributos}}<li><button type="button" data-action="atributo" data-k="{{k}}" data-tooltip="{{pista}}"><img src="{{img}}" alt=""><span>{{n}}</span><b class="{{#if cambiado}}cambiado{{/if}}">{{valor}}</b><em>{{mod}}</em></button>{{#if ../edicion}}<input type="number" name="system.atributos.{{k}}" value="{{base}}" min="1" aria-label="{{n}}">{{/if}}</li>{{/each}}</ul>
+        <p class="plth-pista">{{#if alto}}{{plt "Tira 1d20 y suma: 12 o más." "Roll 1d20 and add: 12 or more."}}{{else}}{{plt "Tira 1d20: igual o menos." "Roll 1d20: equal or under."}}{{/if}} {{plt "Mayús para tirar sin preguntar." "Shift to roll without asking."}}</p>
+      </section>
+      <section>
+        <h2>{{plt "Salvaciones" "Saving throws"}}</h2>
+        <div class="plth-salvas">{{#each salvaciones}}<button type="button" data-action="salvacion" data-k="{{k}}" {{#if detalle}}data-tooltip="{{detalle}}"{{/if}}><b>{{v}}</b><span>{{n}}</span></button>{{/each}}</div>
+      </section>
+      <section>
+        <h2>{{plt "Habilidades" "Skills"}}{{#if edicion}}<button type="button" class="plth-mini" data-action="nuevo" data-tipo="habilidad" aria-label="{{plt "Añadir" "Add"}}"><i class="fa-solid fa-plus" inert></i></button>{{/if}}</h2>
+        <ul class="plth-habs">{{#each habilidades}}<li data-item-id="{{id}}" draggable="true"><button type="button" data-action="habilidad"><img src="{{img}}" alt=""><span>{{n}}</span><b>{{bono}}</b></button>{{#if ../edicion}}<input type="number" min="1" data-campo="system.rango" value="{{s.rango}}" aria-label="{{plt "Veces" "Times"}}"><button type="button" class="plth-mini" data-action="borrar" aria-label="{{plt "Eliminar" "Delete"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}</li>{{else}}<li class="plth-vacio">{{plt "Arrastra habilidades desde el compendio." "Drag skills from the compendium."}} <button type="button" data-action="compendio" data-pack="dotes">{{plt "Abrir" "Open"}}</button></li>{{/each}}</ul>
+      </section>
+      <section>
+        <h2>{{plt "Rasgos" "Features"}}{{#if edicion}}<button type="button" class="plth-mini" data-action="compendio" data-pack="dotes" aria-label="{{plt "Abrir el compendio" "Open the compendium"}}"><i class="fa-solid fa-book-open" inert></i></button>{{/if}}</h2>
+        <ul class="plth-rasgos">
+          {{#each rasgos}}<li><img src="{{img}}" alt=""><div><strong>{{n}}</strong><small>{{t}}</small></div></li>{{/each}}
+          {{#each tretas}}<li data-item-id="{{id}}"><img src="{{img}}" alt=""><div><button type="button" class="plth-nombre" data-action="abrir">{{n}}</button><small>{{texto}}</small></div>{{#if ../edicion}}<button type="button" class="plth-mini" data-action="borrar" aria-label="{{plt "Eliminar" "Delete"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}</li>{{/each}}
+          {{#each dotes}}<li data-item-id="{{id}}" draggable="true"><img src="{{img}}" alt=""><div><button type="button" class="plth-nombre" data-action="abrir">{{n}}</button><small>{{texto}}</small></div>{{#if usable}}<button type="button" class="plth-boton" data-action="dote" aria-pressed="{{s.activa}}">{{#if coste}}{{coste}}{{else}}{{plt "usar" "use"}}{{/if}}</button>{{/if}}{{#if ../edicion}}<button type="button" class="plth-mini" data-action="borrar" aria-label="{{plt "Eliminar" "Delete"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}</li>{{/each}}
+        </ul>
+        {{#if sentir}}<button type="button" class="plth-boton" data-action="sentir"><i class="fa-solid fa-eye" inert></i> {{plt "Sentir la magia" "Sense magic"}}</button>{{/if}}
+      </section>
+    </div>
+
+    <div class="plth-col ancha">
+      <section data-seccion="combate">
+        <h2>{{plt "Combate" "Combat"}}{{#if edicion}}<button type="button" class="plth-mini" data-action="compendio" data-pack="equipo" aria-label="{{plt "Abrir el compendio" "Open the compendium"}}"><i class="fa-solid fa-book-open" inert></i></button>{{/if}}</h2>
+        {{#if posturas}}<div class="plth-posturas" role="group" aria-label="{{plt "Postura" "Stance"}}">{{#each posturas}}<button type="button" data-action="postura" data-k="{{k}}" aria-pressed="{{puesta}}" data-tooltip="{{t}}"><img src="{{img}}" alt="">{{n}}</button>{{/each}}</div>{{/if}}
+        <ul class="plth-lista plth-armas">
+          {{#each armas}}<li data-item-id="{{id}}" draggable="true" class="{{#unless s.puesta}}apagado{{/unless}}">
+            <button type="button" class="plth-usar" data-action="atacar" data-tooltip="{{partes}}" aria-label="{{plt "Atacar con" "Attack with"}} {{n}}"><img src="{{img}}" alt=""></button>
+            <div class="plth-que"><button type="button" class="plth-nombre" data-action="abrir">{{n}}</button>{{#if detalle}}<small>{{detalle}}</small>{{/if}}</div>
+            <b>{{bono}}</b><span class="plth-dado-arma">{{dano}}</span>
+            <button type="button" class="plth-mini" data-action="poner" aria-pressed="{{s.puesta}}" aria-label="{{plt "Empuñar" "Wield"}}" data-tooltip="{{#if s.puesta}}{{plt "Guardar" "Stow"}}{{else}}{{plt "Empuñar" "Wield"}}{{/if}}"><i class="fa-solid {{#if s.puesta}}fa-hand-fist{{else}}fa-hand{{/if}}" inert></i></button>
+            {{#if ../edicion}}<button type="button" class="plth-mini" data-action="borrar" aria-label="{{plt "Eliminar" "Delete"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
+          </li>{{/each}}
+          <li class="plth-punos"><button type="button" class="plth-usar" data-action="atacar" aria-label="{{plt "Atacar sin armas" "Attack unarmed"}}"><img src="systems/porlastierrashundidas/assets/iconos/g-punch.svg" alt=""></button><div class="plth-que">{{plt "Sin armas" "Unarmed"}}</div><b>{{punos.bono}}</b><span class="plth-dado-arma">{{punos.dano}}</span></li>
+        </ul>
+        {{#if dosAtaques}}<button type="button" class="plth-boton" data-action="dosArmas"><i class="fa-solid fa-khanda" inert></i> {{plt "Atacar con dos armas (−5)" "Attack with two weapons (−5)"}}</button>{{/if}}
+        {{#if versatil}}<div class="plth-fila"><button type="button" class="plth-boton" data-action="impulso">{{plt "Dos armas: +1 al ataque" "Two weapons: +1 to hit"}}</button><button type="button" class="plth-boton" data-action="parada" aria-pressed="{{s.parada}}">{{plt "Dos armas: +1 a la CA" "Two weapons: +1 AC"}}</button></div>{{/if}}
+        <ul class="plth-lista">{{#each protecciones}}<li data-item-id="{{id}}" draggable="true" class="{{#unless s.puesta}}apagado{{/unless}}"><img src="{{img}}" alt=""><div class="plth-que"><button type="button" class="plth-nombre" data-action="abrir">{{n}}</button>{{#if mods}}<small>{{mods}}</small>{{/if}}</div><b>{{valor}}</b><button type="button" class="plth-mini" data-action="poner" aria-pressed="{{s.puesta}}" aria-label="{{plt "Llevar puesta" "Wear"}}"><i class="fa-solid {{#if s.puesta}}fa-shield-halved{{else}}fa-shield{{/if}}" inert></i></button>{{#if ../edicion}}<button type="button" class="plth-mini" data-action="borrar" aria-label="{{plt "Eliminar" "Delete"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}</li>{{/each}}</ul>
+        {{#if ca.pesada}}<p class="plth-alerta">{{plt "Su clase solo lleva hasta" "This class wears no more than"}} {{pesoMax}}.</p>{{/if}}
+      </section>
+
+      {{#if esMago}}<section data-seccion="magia">
+        <h2>{{plt "Magia" "Magic"}}<button type="button" class="plth-mini" data-action="compendio" data-pack="magia" aria-label="{{plt "Abrir el compendio" "Open the compendium"}}" data-tooltip="{{plt "Compendio de magia" "Magic compendium"}}"><i class="fa-solid fa-book-open" inert></i></button></h2>
+        {{#if agotado}}<p class="plth-alerta">{{plt "Sin energía mágica hasta que descanse toda una noche." "Out of magic until after a full night's rest."}}</p>{{/if}}
+        {{> "systems/porlastierrashundidas/templates/parte-magias.hbs"}}
+        {{#unless grupos}}<p class="plth-vacio">{{plt "Arrastra magia desde el compendio para aprenderla." "Drag magic from the compendium to learn it."}}</p>{{/unless}}
+      </section>{{/if}}
+
+      <section data-seccion="equipo">
+        <h2>{{plt "Equipo" "Gear"}}{{#if edicion}}<button type="button" class="plth-mini" data-action="nuevo" data-tipo="equipo" aria-label="{{plt "Añadir" "Add"}}"><i class="fa-solid fa-plus" inert></i></button>{{/if}}<button type="button" class="plth-mini" data-action="compendio" data-pack="equipo" aria-label="{{plt "Ir de compras" "Go shopping"}}" data-tooltip="{{plt "Ir de compras" "Go shopping"}}"><i class="fa-solid fa-store" inert></i></button></h2>
+        <div class="plth-monedas">{{#each monedas}}<label class="{{k}}"><input type="text" inputmode="numeric" data-relativo="system.monedas.{{k}}" value="{{v}}"><span>{{n}}</span></label>{{/each}}<button type="button" class="plth-boton" data-action="derrochar" data-tooltip="{{plt "Cada plata derrochada da 1 PX" "Each silver squandered grants 1 XP"}}">{{plt "Derrochar" "Squander"}}</button></div>
+        <ul class="plth-lista plth-cosas">{{#each equipo}}<li data-item-id="{{id}}" draggable="true"><img src="{{img}}" alt=""><div class="plth-que"><button type="button" class="plth-nombre" data-action="abrir">{{n}}</button>{{#if texto}}<small>{{texto}}</small>{{/if}}</div>
+          {{#if ponible}}<button type="button" class="plth-boton" data-action="poner" aria-pressed="{{s.puesta}}">{{#if s.puesta}}{{plt "en uso" "in use"}}{{else}}{{plt "usar" "use"}}{{/if}}</button>{{/if}}{{#if usable}}<button type="button" class="plth-boton" data-action="usar">{{#if s.consumible}}{{plt "gastar" "spend"}}{{else}}{{plt "activar" "activate"}}{{/if}}</button>{{/if}}
+          <input type="number" min="0" data-campo="system.cantidad" value="{{s.cantidad}}" aria-label="{{plt "Cantidad de" "Quantity of"}} {{n}}">{{#if ../edicion}}<button type="button" class="plth-mini" data-action="borrar" aria-label="{{plt "Eliminar" "Delete"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}</li>{{else}}<li class="plth-vacio">{{plt "Nada en la bolsa." "Nothing in the pack."}}</li>{{/each}}</ul>
+      </section>
+
+      <section>
+        <h2>{{plt "Empleados y aliados" "Hirelings and allies"}} <small>{{cuentaAliados}} {{plt "de" "of"}} {{s.aliadosMax}}</small>{{#if edicion}}<button type="button" class="plth-mini" data-action="nuevo" data-tipo="aliado" aria-label="{{plt "Añadir" "Add"}}"><i class="fa-solid fa-plus" inert></i></button>{{/if}}</h2>
+        <ul class="plth-lista">{{#each aliados}}<li data-item-id="{{id}}" draggable="true"><img src="{{img}}" alt=""><div class="plth-que"><button type="button" class="plth-nombre" data-action="abrir">{{n}}</button><small>{{#if s.aliado}}{{plt "aliado" "ally"}}{{else}}{{coste}}{{/if}}{{#if s.habilidades}}, {{s.habilidades}}{{/if}}</small></div><button type="button" class="plth-boton" data-action="lealtad">{{plt "lealtad" "loyalty"}}</button>{{#if ../edicion}}<button type="button" class="plth-mini" data-action="borrar" aria-label="{{plt "Eliminar" "Delete"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}</li>{{else}}<li class="plth-vacio">{{plt "Viaja sin compañía a sueldo." "Travels with no one on the payroll."}}</li>{{/each}}</ul>
+        {{#if hayEmpleados}}<button type="button" class="plth-boton" data-action="pagarEmpleados"><i class="fa-solid fa-coins" inert></i> {{plt "Pagar salarios" "Pay wages"}}</button>{{/if}}
+      </section>
+    </div>
+  </div>
+
+  <section class="plth-historia" data-seccion="historia">
+    <h2>{{plt "Historia" "Story"}}</h2>
+    <div class="plth-px"><label><span>{{plt "Experiencia" "Experience"}}</span><input type="text" inputmode="numeric" data-relativo="system.px" value="{{px.v}}"></label><div role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{px.pct}}" aria-label="{{plt "Camino al siguiente nivel" "Progress to next level"}}"><i style="width:{{px.pct}}%"></i></div><span>{{#if px.sig}}{{plt "nivel siguiente a" "next level at"}} {{px.sig}}{{else}}{{plt "nivel máximo" "top level"}}{{/if}}</span></div>
+    <div class="plth-cuerpo iguales">
+      <dl>{{#each s.historia}}<dt>{{q}}</dt><dd>{{r}}</dd>{{/each}}
+        <dt>{{plt "Idiomas" "Languages"}}</dt><dd><input type="text" name="system.idiomas" value="{{fuente.idiomas}}" placeholder="{{idiomasPista}}" aria-label="{{plt "Idiomas" "Languages"}}"></dd>
+        <dt>{{plt "Nombre verdadero" "True name"}}</dt><dd><input type="text" name="system.nombreVerdadero" value="{{fuente.nombreVerdadero}}" placeholder="{{plt "Quien lo sepa gana +5 contra él" "Whoever knows it gains +5 against them"}}" aria-label="{{plt "Nombre verdadero" "True name"}}"></dd></dl>
+      <div class="plth-notas"><h4>{{plt "Notas" "Notes"}}</h4>{{#if editable}}<prose-mirror name="system.notas" value="{{fuente.notas}}" toggled button="true" collaborate document-uuid="{{actor.uuid}}">{{{notasHTML}}}</prose-mirror>{{else}}{{{notasHTML}}}{{/if}}</div>
+    </div>
+    {{#if edicion}}<fieldset class="plth-ajustes"><legend>{{plt "Clase y ajustes" "Class and adjustments"}}</legend>
+      <label class="plth-campo"><span>{{plt "Clase" "Class"}}</span><select name="system.clase">{{selectOptions opClase selected=fuente.clase blank="-"}}</select></label>
+      <label class="plth-campo"><span>{{plt "Nivel" "Level"}}</span><input type="number" name="system.nivel" value="{{fuente.nivel}}" min="1" max="10"></label>
+      <label class="plth-campo"><span>{{plt "Alineamiento" "Alignment"}}</span><select name="system.alineamiento">{{selectOptions opAl selected=fuente.alineamiento}}</select></label>
+      <label class="plth-campo"><span>{{plt "Lealtad" "Allegiance"}}</span><select name="system.lealtad">{{selectOptions opLe selected=fuente.lealtad}}</select></label>
+      <label class="plth-check"><input type="checkbox" name="system.arcano" {{checked fuente.arcano}}><span>{{plt "Es un arcano" "Is an arcane one"}}</span></label>
+      <label class="plth-check"><input type="checkbox" name="system.creado" {{checked fuente.creado}}><span>{{plt "Ya está creado" "Already created"}}</span></label>
+      {{#if medida}}<div class="plth-medida"><label class="plth-campo"><span>{{plt "Nombre" "Name"}}</span><input type="text" name="system.medida.nombre" value="{{fuente.medida.nombre}}"></label><label class="plth-campo"><span>{{plt "Dado de golpe" "Hit die"}}</span><select name="system.medida.dg">{{selectOptions opDg selected=fuente.medida.dg}}</select></label><label class="plth-campo"><span>{{plt "Iniciativa" "Initiative"}}</span><input type="number" name="system.medida.ini" value="{{fuente.medida.ini}}"></label><label class="plth-campo"><span>{{plt "Armadura hasta" "Armour up to"}}</span><select name="system.medida.peso" data-dtype="Number">{{selectOptions opPeso selected=fuente.medida.peso}}</select></label><label class="plth-campo"><span>{{plt "Ataque de" "Attack as"}}</span><select name="system.medida.ataque">{{selectOptions opTabla selected=fuente.medida.ataque}}</select></label><label class="plth-campo"><span>{{plt "Salvaciones de" "Saves as"}}</span><select name="system.medida.salva">{{selectOptions opTabla selected=fuente.medida.salva}}</select></label><label class="plth-campo"><span>{{plt "Experiencia de" "Experience as"}}</span><select name="system.medida.px">{{selectOptions opTabla selected=fuente.medida.px}}</select></label>{{#each rasgosMedida}}<label class="plth-check"><input type="checkbox" name="system.medida.{{k}}" {{checked v}}><span>{{n}}</span></label>{{/each}}</div>{{/if}}
+      <p class="plth-pista">{{plt "Ajustes que se suman a lo que calcula la hoja:" "Adjustments added to what the sheet works out:"}}</p>
+      <div class="plth-rejilla">{{#each ajustes}}<label><span>{{n}}</span><input type="number" name="system.ajustes.{{k}}" value="{{v}}"></label>{{/each}}<label><span>{{plt "Fortuna máxima" "Maximum fortune"}}</span><input type="number" name="system.fortunaExtra" value="{{fuente.fortunaExtra}}"></label></div>
+      <div class="plth-fila"><button type="button" class="plth-boton" data-action="crear">{{plt "Crear de nuevo" "Create again"}}</button><button type="button" class="plth-boton" data-action="subir">{{plt "Subir de nivel" "Gain a level"}}</button><button type="button" class="plth-boton" data-action="aventura">{{plt "Nueva aventura: fortuna al máximo" "New adventure: refill fortune"}}</button>{{#each tiposNuevos}}<button type="button" class="plth-boton" data-action="nuevo" data-tipo="{{k}}">+ {{n}}</button>{{/each}}</div>
+    </fieldset>{{/if}}
+  </section>
+</div>

@@ -1,0 +1,20 @@
+<div class="plth-pagina">
+  <p class="plth-pista">{{plt "Anota los márgenes de cada tirada de preparación (3, -2...), cuenta las unidades y marca el terreno. Páginas 34 a 39." "Note the margin of each preparation check (3, -2...), count the units and tick the terrain. Pages 34 to 39."}}</p>
+  <div class="plth-cuerpo iguales">{{#each lados}}<section><h2>{{n}}</h2>
+    <label class="plth-campo"><span>{{plt "Preparación" "Preparation"}}</span><input type="text" name="{{k}}.margenes" value="{{margenes}}" placeholder="4 -2 9"></label>
+    <button type="button" class="plth-boton" data-action="ultimo" data-b="{{k}}">{{plt "Añadir la última tirada del chat" "Add the last roll from chat"}}</button>
+    <label class="plth-check"><input type="checkbox" name="{{k}}.sorpresa" {{checked sorpresa}}><span>{{plt "Sorprendidos: sin preparación y −4" "Surprised: no preparation and −4"}}</span></label>
+    <label class="plth-campo"><span>{{plt "Unidades (+2 cada una)" "Units (+2 each)"}}</span><input type="number" min="0" name="{{k}}.unidades" value="{{unidades}}"></label>
+    {{#each terrenos}}<label class="plth-check"><input type="checkbox" name="{{../k}}.terreno" value="{{k}}" {{checked puesto}}><span>{{n}}</span><b>{{v}}</b></label>{{/each}}
+    <label class="plth-campo"><span>{{plt "Otros" "Other"}}</span><input type="number" name="{{k}}.otros" value="{{otros}}"></label>
+    {{#if (eq k "b")}}<p class="plth-pista">+{{../extra}} {{plt "por cada dos personajes en contra." "for every two characters against them."}}</p>{{/if}}
+    <p class="plth-total">{{plt "Empuje" "Edge"}} <b>{{total}}</b></p></section>{{/each}}</div>
+  <p class="plth-final">{{plt "Empuje de batalla final" "Final battle edge"}} <b>{{final}}</b> {{ventaja}}</p>
+  <div class="plth-cuerpo iguales">{{#each lados}}<section><h2>{{plt "Tirada de batalla" "Battle roll"}}</h2>
+    <label class="plth-campo"><span>{{plt "Margen del general" "General's margin"}}</span><input type="text" name="{{k}}.tirada" value="{{tirada}}"></label><button type="button" class="plth-boton" data-action="ultimo" data-b="{{k}}" data-campo="tirada">{{plt "Usar la última tirada del chat" "Use the last roll from chat"}}</button>
+    <label class="plth-campo"><span>{{plt "Escenas ganadas menos perdidas" "Scenes won minus lost"}}</span><input type="number" name="{{k}}.escenas" value="{{escenas}}"></label>
+    {{#if sec}}<p class="plth-total">{{plt "Escoge" "Picks"}} <b>{{lookup sec 0}}</b> {{plt "éxitos y" "successes and"}} <b>{{lookup sec 1}}</b> {{plt "fracasos" "failures"}}</p>{{/if}}</section>{{/each}}</div>
+  <div class="plth-cuerpo iguales"><section><h2>{{plt "Éxitos" "Successes"}}</h2><ul class="plth-opciones">{{#each exitos}}<li>{{this}}</li>{{/each}}</ul></section><section><h2>{{plt "Fracasos" "Failures"}}</h2><ul class="plth-opciones">{{#each fracasos}}<li>{{this}}</li>{{/each}}</ul></section></div>
+  <section><h2>{{plt "Unidades de ejemplo" "Sample units"}}</h2><p>{{#each unidades}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}.</p></section>
+  <div class="plth-teclas"><button type="button" data-action="chat"><i class="fa-solid fa-comment" inert></i>{{plt "Enviar al chat" "Send to chat"}}</button><button type="button" data-action="caidos"><i class="fa-solid fa-skull" inert></i>{{plt "Muerte en batalla" "Death in battle"}}</button><button type="button" data-action="limpiar"><i class="fa-solid fa-eraser" inert></i>{{plt "Empezar otra" "Start over"}}</button></div>
+</div>

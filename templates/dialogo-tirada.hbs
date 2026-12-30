@@ -1,0 +1,9 @@
+<div class="plth-tirada">
+  <p class="plth-base"><strong>{{base}}</strong><span>{{#if etiqueta}}{{etiqueta}}{{/if}}{{#if desglose}}<small>{{desglose}}</small>{{/if}}</span></p>
+  {{{campos}}}
+  {{#if habilidades}}<label class="plth-campo"><span>{{plt "Habilidad" "Skill"}}</span><select name="habilidad">{{selectOptions habilidades selected=habilidad}}</select></label>{{/if}}
+  {{#if dificultades}}<label class="plth-campo"><span>{{plt "Dificultad" "Difficulty"}}</span><select name="dif">{{selectOptions dificultades selected=dificultad}}</select></label>{{/if}}
+  {{#if extras}}<fieldset><legend>{{plt "Marca lo que se aplique" "Tick what applies"}}</legend>{{#each extras}}<label class="plth-check"><input type="checkbox" name="extra" value="{{i}}" {{checked puesta}}><span>{{label}}</span><b>{{v}}</b></label>{{/each}}</fieldset>{{/if}}
+  <label class="plth-campo"><span>{{plt "Otro modificador" "Other modifier"}}</span><input type="number" name="mod" value="0"></label>
+  <label class="plth-campo"><span>{{plt "Visible para" "Visible to"}}</span><select name="modo">{{selectOptions modos selected=modo}}</select></label>
+</div>

@@ -1,0 +1,95 @@
+{
+  "TYPES": {
+    "Actor": {
+      "personaje": "Character",
+      "criatura": "Creature or NPC"
+    },
+    "Item": {
+      "arma": "Weapon",
+      "armadura": "Armour",
+      "equipo": "Gear",
+      "magia": "Magic",
+      "habilidad": "Skill",
+      "treta": "Knack",
+      "dote": "Trait",
+      "aliado": "Hireling or ally",
+      "estado": "Effect"
+    }
+  },
+  "PLTH": {
+    "estado": {
+      "moribundo": "Dying",
+      "estable": "Stabilised",
+      "inconsciente": "Unconscious",
+      "sorprendido": "Surprised",
+      "concentrado": "Concentrating",
+      "agotado": "Out of magic",
+      "aturdido": "Stunned",
+      "asustado": "Frightened",
+      "envenenado": "Poisoned",
+      "dormido": "Asleep",
+      "inmovil": "Held",
+      "cegado": "Blinded",
+      "derribado": "Prone",
+      "invisible": "Invisible",
+      "poseido": "Possessed",
+      "volando": "Flying"
+    },
+    "ajuste": {
+      "danoAutomatico": {
+        "n": "Automate creatures",
+        "h": "Damage, effects and saves for targeted creatures resolve by themselves and can be undone. Characters always decide with a button."
+      },
+      "tirarPG": {
+        "n": "Roll HP when placing a creature",
+        "h": "Each unlinked token rolls its Hit Dice. Otherwise it uses the book's average."
+      },
+      "dotes": {
+        "n": "Optional: traits",
+        "h": "One at creation and another at 5th and 9th level (p. 18)."
+      },
+      "posturas": {
+        "n": "Optional: combat stances",
+        "h": "Aggressive, defensive, protective and commanding (p. 48)."
+      },
+      "dosArmas": {
+        "n": "Optional: fighting with two weapons",
+        "h": "Page 48."
+      },
+      "fortuna": {
+        "n": "Fortune after a failure",
+        "h": "Reroll (p. 31), add +5 (p. 49) or both."
+      },
+      "salvacionesSimples": {
+        "n": "Optional: three saving throws",
+        "h": "Fortitude, Reflex and Will instead of the usual five (p. 47)."
+      },
+      "tirarAlto": {
+        "n": "Optional: always roll high",
+        "h": "Ability checks add the modifier and pass on 12 or more (p. 47)."
+      },
+      "mejoras": {
+        "n": "Optional: improvements at 3rd and 7th level",
+        "h": "+1 to two ability scores or a new skill (p. 43)."
+      }
+    },
+    "op": {
+      "no": "No",
+      "ataques": "Two attacks at −5",
+      "versatilidad": "+1 to hit or to AC",
+      "repetir": "Reroll",
+      "mas5": "Add +5",
+      "ambas": "Both"
+    },
+    "hoja": {
+      "personaje": "Character",
+      "criatura": "Creature",
+      "objeto": "Item"
+    },
+    "importar": {
+      "n": "Import from your rulebook",
+      "l": "Choose PDF",
+      "h": "Takes full texts, maps and pages from your own PDF. The system itself only ships summaries."
+    }
+  }
+}

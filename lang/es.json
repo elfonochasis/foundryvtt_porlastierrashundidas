@@ -1,0 +1,95 @@
+{
+  "TYPES": {
+    "Actor": {
+      "personaje": "Personaje",
+      "criatura": "Criatura o PNJ"
+    },
+    "Item": {
+      "arma": "Arma",
+      "armadura": "Protección",
+      "equipo": "Equipo",
+      "magia": "Magia",
+      "habilidad": "Habilidad",
+      "treta": "Treta",
+      "dote": "Dote",
+      "aliado": "Empleado o aliado",
+      "estado": "Efecto"
+    }
+  },
+  "PLTH": {
+    "estado": {
+      "moribundo": "Moribundo",
+      "estable": "Estabilizado",
+      "inconsciente": "Inconsciente",
+      "sorprendido": "Sorprendido",
+      "concentrado": "Concentrado",
+      "agotado": "Sin energía mágica",
+      "aturdido": "Aturdido",
+      "asustado": "Asustado",
+      "envenenado": "Envenenado",
+      "dormido": "Dormido",
+      "inmovil": "Inmóvil",
+      "cegado": "Cegado",
+      "derribado": "En el suelo",
+      "invisible": "Invisible",
+      "poseido": "Poseído",
+      "volando": "Volando"
+    },
+    "ajuste": {
+      "danoAutomatico": {
+        "n": "Automatizar a las criaturas",
+        "h": "El daño, los efectos y las salvaciones de las criaturas marcadas se resuelven solos y se pueden deshacer. Los personajes siempre deciden con un botón."
+      },
+      "tirarPG": {
+        "n": "Tirar los PG al colocar una criatura",
+        "h": "Cada ficha sin vincular tira sus dados de golpe. Si no, usa la media del manual."
+      },
+      "dotes": {
+        "n": "Opcional: dotes",
+        "h": "Una al crear el personaje y otra a los niveles 5 y 9 (pág. 18)."
+      },
+      "posturas": {
+        "n": "Opcional: posturas de combate",
+        "h": "Agresiva, defensiva, protectora y de mando (pág. 48)."
+      },
+      "dosArmas": {
+        "n": "Opcional: luchar con dos armas",
+        "h": "Página 48."
+      },
+      "fortuna": {
+        "n": "Fortuna tras un fallo",
+        "h": "Repetir la tirada (pág. 31), sumar +5 (pág. 49) o las dos."
+      },
+      "salvacionesSimples": {
+        "n": "Opcional: tres salvaciones",
+        "h": "Fortaleza, Reflejos y Voluntad en lugar de las cinco habituales (pág. 47)."
+      },
+      "tirarAlto": {
+        "n": "Opcional: tirar siempre alto",
+        "h": "Las tiradas de atributo suman el modificador y pasan con 12 o más (pág. 47)."
+      },
+      "mejoras": {
+        "n": "Opcional: mejoras a los niveles 3 y 7",
+        "h": "+1 a dos atributos o una habilidad nueva (pág. 43)."
+      }
+    },
+    "op": {
+      "no": "No",
+      "ataques": "Dos ataques a −5",
+      "versatilidad": "+1 al ataque o a la CA",
+      "repetir": "Repetir la tirada",
+      "mas5": "Sumar +5",
+      "ambas": "Las dos"
+    },
+    "hoja": {
+      "personaje": "Personaje",
+      "criatura": "Criatura",
+      "objeto": "Objeto"
+    },
+    "importar": {
+      "n": "Importar de tu manual",
+      "l": "Elegir PDF",
+      "h": "Saca de tu propio PDF los textos íntegros, los mapas y las páginas. El sistema solo trae resúmenes."
+    }
+  }
+}

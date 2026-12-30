@@ -1,0 +1,288 @@
+{
+  "id": "porlastierrashundidas",
+  "title": "Por las Tierras Hundidas",
+  "type": "system",
+  "description": "Sistema para Por las Tierras Hundidas, el juego de espada y brujería de Flatland Games. Libretos con sus tablas, trucos, conjuros y rituales, fortuna, bestiario, batallas y viajes. En español y en inglés. / Unofficial system for the Spanish edition of Through Sunken Lands, in Spanish and English.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "elfonochasis",
+      "url": "https://github.com/elfonochasis"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "porlastierrashundidas.mjs"
+  ],
+  "styles": [
+    "styles/porlastierrashundidas.css"
+  ],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "personaje": {
+        "htmlFields": [
+          "notas"
+        ]
+      },
+      "criatura": {
+        "htmlFields": [
+          "notas"
+        ]
+      }
+    },
+    "Item": {
+      "arma": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "armadura": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "equipo": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "magia": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "habilidad": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "treta": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "dote": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "aliado": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "estado": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "magia",
+      "label": "Magia: trucos, conjuros y rituales",
+      "path": "packs/magia",
+      "type": "Item",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "magia-en",
+      "label": "Magic: cantrips, spells and rituals",
+      "path": "packs/magia-en",
+      "type": "Item",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "equipo",
+      "label": "Armas, armaduras y equipo",
+      "path": "packs/equipo",
+      "type": "Item",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "equipo-en",
+      "label": "Weapons, armour and gear",
+      "path": "packs/equipo-en",
+      "type": "Item",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dotes",
+      "label": "Dotes, tretas y habilidades",
+      "path": "packs/dotes",
+      "type": "Item",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dotes-en",
+      "label": "Traits, knacks and skills",
+      "path": "packs/dotes-en",
+      "type": "Item",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tesoros",
+      "label": "Objetos mágicos y artefactos",
+      "path": "packs/tesoros",
+      "type": "Item",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tesoros-en",
+      "label": "Magic items and artefacts",
+      "path": "packs/tesoros-en",
+      "type": "Item",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "bestiario",
+      "label": "Bestiario",
+      "path": "packs/bestiario",
+      "type": "Actor",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "bestiario-en",
+      "label": "Bestiary",
+      "path": "packs/bestiario-en",
+      "type": "Actor",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tablas",
+      "label": "Tablas",
+      "path": "packs/tablas",
+      "type": "RollTable",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tablas-en",
+      "label": "Tables",
+      "path": "packs/tablas-en",
+      "type": "RollTable",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "reglas",
+      "label": "Reglas en la mesa",
+      "path": "packs/reglas",
+      "type": "JournalEntry",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "reglas-en",
+      "label": "Rules at the table",
+      "path": "packs/reglas-en",
+      "type": "JournalEntry",
+      "system": "porlastierrashundidas",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Por las Tierras Hundidas",
+      "sorting": "m",
+      "color": "#0a1c3c",
+      "packs": [
+        "magia",
+        "magia-en",
+        "equipo",
+        "equipo-en",
+        "dotes",
+        "dotes-en",
+        "tesoros",
+        "tesoros-en",
+        "bestiario",
+        "bestiario-en",
+        "tablas",
+        "tablas-en",
+        "reglas",
+        "reglas-en"
+      ]
+    }
+  ],
+  "socket": true,
+  "grid": {
+    "type": 1,
+    "distance": 5,
+    "units": "ft"
+  },
+  "primaryTokenAttribute": "pg",
+  "url": "https://github.com/elfonochasis/foundryvtt_porlastierrashundidas",
+  "manifest": "https://github.com/elfonochasis/foundryvtt_porlastierrashundidas/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/foundryvtt_porlastierrashundidas/releases/latest/download/porlastierrashundidas.zip",
+  "license": "LICENSE.txt",
+  "bugs": "https://github.com/elfonochasis/foundryvtt_porlastierrashundidas/issues",
+  "readme": "https://github.com/elfonochasis/foundryvtt_porlastierrashundidas#readme"
+}

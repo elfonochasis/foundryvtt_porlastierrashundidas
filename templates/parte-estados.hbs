@@ -1,0 +1,4 @@
+{{#if (or hayCondiciones efectos.length edicion)}}<section class="plth-efectos">
+  {{#each condiciones}}{{#if (or puesta ../edicion)}}<button type="button" class="plth-cond {{#if puesta}}puesta{{/if}}" data-action="{{#if puesta}}quitarEstado{{else}}ponerEstado{{/if}}" data-estado="{{k}}" aria-pressed="{{puesta}}"><img src="{{img}}" alt="">{{n}}</button>{{/if}}{{/each}}
+  {{#each efectos}}<div class="plth-efecto {{#unless activo}}apagado{{/unless}}" data-item-id="{{id}}"><img src="{{img}}" alt=""><button type="button" class="plth-nombre" data-action="abrir">{{n}}</button>{{#if detalle}}<span>{{detalle}}</span>{{/if}}<button type="button" class="plth-mini" data-action="borrar" aria-label="{{plt "Quitar" "Remove"}} {{n}}"><i class="fa-solid fa-xmark" inert></i></button></div>{{/each}}
+</section>{{/if}}

@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as R from "../module/reglas.mjs";
+import * as C from "../module/config.mjs";
+test("modificadores de atributo (7)", () => assert.deepEqual([1, 3, 5, 8, 12, 15, 17, 19].map(R.mod), [-4, -3, -2, -1, 0, 1, 2, 3]));
+test("1 y 20 naturales", () => { assert.equal(R.prueba(1, 0).exito, true); assert.equal(R.prueba(20, 25).exito, false); assert.equal(R.contra(20, -9, 30).exito, true); assert.equal(R.contra(1, 40, 10).exito, false); assert.equal(R.prueba(9, 1, true).exito, false); });
+test("salvaciones de clase y de monstruo (13-15, 103)", () => { assert.deepEqual(Object.values(R.salvaciones("picaro", "", 9)), [11, 14, 9, 11, 10]); assert.deepEqual(Object.values(R.salvaciones("guerrero", "", 30)), C.TABLA_SALVACION.guerrero.at(-1)); assert.equal(C.TABLA_SALVACION.guerrero.length, 20); for (const k of ["picaro", "mago"]) assert.equal(C.TABLA_SALVACION[k].length, 10); });
+test("niveles por experiencia", () => { assert.equal(R.nivelPorPx("mago", 2500), 2); assert.equal(R.nivelPorPx("picaro", 2500), 2); assert.equal(R.nivelPorPx("guerrero", 1999), 1); });
+test("monedas: paga y da el cambio", () => { assert.deepEqual(R.pagar({ oro: 1, plata: 0, cobre: 3 }, 25), { oro: 0, plata: 7, cobre: 8 }); assert.equal(R.pagar({ oro: 0, plata: 1, cobre: 0 }, 11), null); assert.equal(R.precio(750), "7 mo 5 mp"); });
+test("preparación, secuelas, muerte en batalla y viajes", () => { assert.deepEqual([-10, -6, -5, 0, 6, 10].map(R.empuje), [-4, -2, -1, 1, 2, 4]); assert.deepEqual([-10, -7, -1, 0, 5, 6, 10].map(R.secuelas), [[0, 3], [1, 3], [1, 2], [1, 1], [2, 1], [3, 1], [3, 0]]); assert.deepEqual([10, 3, 0, -4, -5, -10].map(m => R.caido(m, 9)), [9, 8, 4, 4, 1, null]); assert.deepEqual([6, 1, -5, -6].map(m => R.obstaculos("medio", m)), [0, 1, 2, 3]); });

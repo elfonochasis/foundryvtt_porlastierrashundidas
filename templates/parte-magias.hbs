@@ -1,0 +1,6 @@
+{{#each grupos}}<h4>{{n}}</h4><ul class="plth-lista">{{#each l}}<li data-item-id="{{id}}" draggable="true" class="{{#if gastado}}apagado{{/if}}">
+  <button type="button" class="plth-usar" data-action="lanzar" data-tooltip="{{texto}}" aria-label="{{plt "Lanzar" "Cast"}} {{n}}"><img src="{{img}}" alt=""></button>
+  <div class="plth-que"><button type="button" class="plth-nombre" data-action="abrir">{{n}}{{#if nivel}} <sup>{{nivel}}</sup>{{/if}}</button><small>{{#if at}}{{at}}{{#if detalle}}, {{/if}}{{/if}}{{detalle}}</small></div>
+  <button type="button" class="plth-mini" data-action="contar" aria-label="{{plt "Al chat" "To chat"}}" data-tooltip="{{plt "Enviar al chat" "Send to chat"}}"><i class="fa-solid fa-comment" inert></i></button>
+  {{#if @root.edicion}}<button type="button" class="plth-mini" data-action="borrar" aria-label="{{plt "Eliminar" "Delete"}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
+</li>{{/each}}</ul>{{/each}}

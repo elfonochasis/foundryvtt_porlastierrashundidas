@@ -1,0 +1,20 @@
+<div class="plth-pagina">
+  <section><h2>{{plt "La compañía" "The company"}}</h2>
+    {{#if gente}}<ul class="plth-lista plth-gente">{{#each gente}}<li class="{{#if mal}}mal{{/if}}"><img src="{{img}}" alt=""><div class="plth-que"><button type="button" class="plth-nombre" data-action="abrir" data-uuid="{{uuid}}">{{n}}</button><small>{{#if estados}}{{estados}}{{else}}{{plt "iniciativa" "initiative"}} {{ini}}{{/if}}{{#if sube}}, {{plt "sube de nivel" "ready to level"}}{{/if}}</small></div><span class="plth-barra" style="--v:{{pct}}%"><b>{{pg.value}}</b> / {{pg.max}} {{plt "PG" "HP"}}</span><span>{{plt "CA" "AC"}} <b>{{ca}}</b></span><span>{{plt "Fortuna" "Fortune"}} <b>{{fortuna}}</b></span>{{#if conjuros}}<span>{{plt "Conjuros" "Spells"}} <b>{{conjuros}}</b></span>{{/if}}</li>{{/each}}</ul>{{else}}<p class="plth-vacio">{{plt "Da a cada jugador la propiedad de su personaje y aparecerá aquí." "Give each player ownership of their character and it will show up here."}}</p>{{/if}}</section>
+  <section><h2>{{plt "En la mesa" "At the table"}}</h2><div class="plth-teclas">
+    <button type="button" data-action="pedir"><i class="fa-solid fa-bullhorn" inert></i>{{plt "Pedir una tirada" "Call for a roll"}}</button>
+    <button type="button" data-action="reaccion"><i class="fa-solid fa-comments" inert></i>{{plt "Reacción" "Reaction"}}</button>
+    <button type="button" data-action="viaje"><i class="fa-solid fa-ship" inert></i>{{plt "Viaje por mar" "Sea voyage"}}</button>
+    <button type="button" data-action="dano"><i class="fa-solid fa-fire" inert></i>{{plt "Caídas y fuego" "Falls and fire"}}</button>
+    <button type="button" data-action="espiritu"><i class="fa-solid fa-ghost" inert></i>{{plt "Forjar un espíritu" "Forge a spirit"}}</button>
+    <button type="button" data-action="batalla"><i class="fa-solid fa-flag" inert></i>{{plt "Batalla" "Battle"}}</button>
+  </div></section>
+  <section><h2>{{plt "Entre jornadas" "Between days"}}</h2><div class="plth-teclas">
+    <button type="button" data-action="descanso"><i class="fa-solid fa-bed" inert></i>{{plt "Descansan todos" "Everyone rests"}}</button>
+    <button type="button" data-action="repartir"><i class="fa-solid fa-star" inert></i>{{plt "Repartir experiencia" "Award experience"}}{{#if px}} ({{px}}){{/if}}</button>
+    <button type="button" data-action="aventura"><i class="fa-solid fa-clover" inert></i>{{plt "Nueva aventura" "New adventure"}}</button>
+  </div></section>
+  <section><h2>{{plt "Compendios" "Compendia"}}</h2><div class="plth-teclas">
+    <button type="button" data-action="compendio" data-pack="reglas"><i class="fa-solid fa-book" inert></i>{{plt "Reglas" "Rules"}}</button><button type="button" data-action="compendio" data-pack="bestiario"><i class="fa-solid fa-dragon" inert></i>{{plt "Bestiario" "Bestiary"}}</button><button type="button" data-action="compendio" data-pack="tesoros"><i class="fa-solid fa-gem" inert></i>{{plt "Objetos mágicos" "Magic items"}}</button>
+  </div></section>
+</div>
