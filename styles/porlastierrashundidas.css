@@ -27,8 +27,9 @@
 .porlastierrashundidas :is(h3, h4) { font-size: 19px; margin: 14px 0 4px; color: var(--cielo); }
 .porlastierrashundidas p { margin: 0 0 8px; } .porlastierrashundidas ul, .porlastierrashundidas dl { list-style: none; margin: 0; padding: 0; }
 .porlastierrashundidas img { border: 0; }
-.porlastierrashundidas button { width: auto; height: auto; min-height: 0; margin: 0; padding: 0; color: inherit; font: inherit; line-height: 1.2; background: none; border: 0; border-radius: 0; box-shadow: none; text-shadow: none; cursor: pointer; }
-.porlastierrashundidas button:hover { background: none; box-shadow: none; } .porlastierrashundidas button:disabled { opacity: .5; cursor: default; }
+/* Los botones de icono del núcleo conservan su fuente: si no, salen en blanco. */
+.porlastierrashundidas button:not(:where(.header-control, .icon, [class*="fa-"], prose-mirror *)) { width: auto; height: auto; min-height: 0; margin: 0; padding: 0; color: inherit; font: inherit; line-height: 1.2; background: none; border: 0; border-radius: 0; box-shadow: none; text-shadow: none; cursor: pointer; }
+.porlastierrashundidas button:not(:where(.header-control, .icon, [class*="fa-"], prose-mirror *)):hover { background: none; box-shadow: none; } .porlastierrashundidas button:disabled { opacity: .5; cursor: default; }
 .porlastierrashundidas :is(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid var(--verdin); outline-offset: 2px; box-shadow: none; }
 .porlastierrashundidas :is(input[type="text"], input[type="number"], select, textarea) { width: 100%; height: 34px; padding: 2px 8px; color: var(--luz); font: 16px var(--texto); background: none; border: 0; border-bottom: 1px solid rgb(232 240 238 / .4); border-radius: 0; box-shadow: none; }
 .porlastierrashundidas textarea { height: auto; resize: vertical; } .porlastierrashundidas input::placeholder { color: #8ba4ae; font-style: italic; opacity: 1; }
