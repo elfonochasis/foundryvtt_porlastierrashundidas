@@ -264,9 +264,10 @@ export function prepararMensaje(m, html) {
   caja.querySelectorAll("[data-plth]").forEach((b, i) => {
     const d = JSON.parse(datos[i] ?? "{}"), clave = `b${i}`, doc = d.uuid ? fromUuidSync(d.uuid) : null, a = doc?.actor ?? doc;
     if ((b.dataset.para === "dj" && !game.user.isGM) || (b.dataset.para === "dueno" && d.uuid && !a?.isOwner)) return void b.remove();
-    if (usados[clave]) { b.disabled = true; return; }
+    if (usados[clave] || datos[i] === undefined) { b.disabled = true; return; }
     b.addEventListener("click", async ev => {
-      ev.preventDefault(); b.disabled = true;
+      ev.preventDefault(); if (d.uuid && !await suelta(d.uuid)) return avisa(t("Ese personaje o criatura ya no existe.", "That character or creature no longer exists."));
+      if (b.disabled) return; b.disabled = true;
       let r = null; try { r = await ACCIONES[b.dataset.plth](d, m); } finally { if (r === null || r === undefined || b.dataset.una !== "true") b.disabled = false; }
       if (r !== null && r !== undefined && b.dataset.una === "true") await marcar(m, clave);
     });
