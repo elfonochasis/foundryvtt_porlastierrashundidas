@@ -23,6 +23,9 @@ async function elegirImagen() {
 /** «-5» resta, «+5» suma y «5» fija. */
 export function relativo(texto, actual) { const x = String(texto).trim().replace("−", "-"), n = Number(x); return x === "" || Number.isNaN(n) ? null : Math.trunc(/^[+-]/.test(x) ? actual + n : n); }
 
+/** Foundry desactiva todos los botones de una hoja que no se puede editar, como las de un compendio: estos no cambian el documento. */
+const libera = hoja => { for (const b of hoja.element.querySelectorAll('button:is([data-action="comprar"], [data-action="aprender"], [data-action="contar"], [data-action="abrir"], [data-action="ir"], [data-action="compendio"])')) b.disabled = false; };
+
 class HojaActor extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: [ID, "plth-hoja"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
@@ -38,6 +41,12 @@ class HojaActor extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
   };
   edicion = false;
+  _toggleDisabled(d) { super._toggleDisabled(d); libera(this); }
+  /** Un doble clic no tira, lanza ni gasta dos veces. */
+  async _onFirstRender(c, o) {
+    await super._onFirstRender(c, o); const una = "atributo salvacion habilidad atacar dosArmas lanzar usar dote descansar subir nuevo ayudar derrochar poder".split(" ");
+    this.element.addEventListener("click", ev => { if (ev.detail > 1 && una.includes(ev.target.closest("[data-action]")?.dataset.action)) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+  }
   get actor() { return this.document; }
   item(el) { return this.actor.items.get(el.closest("[data-item-id]")?.dataset.itemId); }
   comun() {
@@ -166,7 +175,7 @@ export class HojaCriatura extends HojaActor {
     classes: ["plth-criatura"], position: { width: 640, height: 760 },
     actions: {
       atacar(ev, el) { return atacar(this.actor, this.item(el) ?? this.actor.system.ataques[Number(el.dataset.i)], { rapido: ev.shiftKey }); },
-      poder(ev, el) { return poder(this.actor, this.actor.system.poderes[Number(el.dataset.i)]); }, iniciativa() { return nota(this.actor, { titulo: t("Iniciativa", "Initiative"), texto: `${this.actor.system.iniciativa}`, pag: 32 }); },
+      poder(ev, el) { return poder(this.actor, this.actor.system.poderes[Number(el.dataset.i)]); },
       async mas(ev, el) { const k = el.dataset.lista, l = this.actor.toObject().system[k]; l.push(k === "ataques" ? { n: t("Ataque", "Attack"), dano: "1d6" } : { n: t("Poder", "Power") }); return this.actor.update({ [`system.${k}`]: l }); },
       async menos(ev, el) { const k = el.dataset.lista, l = this.actor.toObject().system[k]; l.splice(Number(el.dataset.i), 1); return this.actor.update({ [`system.${k}`]: l }); },
       async tirarPG() { const r = await tira(this.actor.system.dg); await this.actor.update({ "system.pg": { value: Math.max(1, r.total), max: Math.max(1, r.total) } }); }, golpear() { return pregunta({ titulo: t(`Daño a ${this.actor.name}`, `Damage ${this.actor.name}`), contenido: campo(t("Puntos", "Points"), numero("n", 1, 'min="0"')) }).then(v => v && encajar(this.actor, Math.max(0, Math.trunc(Number(v.n)) || 0))); }
@@ -208,6 +217,7 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
       circMas() { const l = this.item.toObject().system.circ; return this.item.update({ "system.circ": [...l, { n: "", v: 1, en: "atributos" }] }); }, circMenos(ev, el) { const l = this.item.toObject().system.circ; l.splice(Number(el.dataset.i), 1); return this.item.update({ "system.circ": l }); } }
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [""] } };
+  _toggleDisabled(d) { super._toggleDisabled(d); libera(this); }
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o), i = this.item, s = i.system, y = i.type, precio = "precio" in s;
     return Object.assign(ctx, {

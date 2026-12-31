@@ -32,7 +32,7 @@ class Documento {
   get isOwner() { return game.user.isGM || this.dueno === game.user || !!this.parent?.isOwner; }
   getFlag(a, k) { return get(this.flags, `${a}.${k}`); } async setFlag(a, k, v) { return this.update({ [`flags.${a}.${k}`]: v }); } async unsetFlag(a, k) { delete this.flags[a]?.[k]; }
   toObject() { return clon(this._source); }
-  preparar() { const M = CONFIG[this.documentName]?.dataModels?.[this.type]; if (!M) return; this._source.system = new Esquema(M.defineSchema()).limpia(this._source.system); this.system = Object.assign(new M(), clon(this._source.system)); this.system.parent = this; if (this.listo !== false) this.system.prepareDerivedData?.(); }
+  preparar() { const M = CONFIG[this.documentName]?.dataModels?.[this.type]; if (!M) return; this._source.system = new Esquema(M.defineSchema()).limpia(this._source.system); this.system = Object.assign(new M(), clon(this._source.system)); this.system.parent = this; this.getRollData?.(); /* Foundry 14 la pide antes de los datos derivados. */ if (this.listo !== false) this.system.prepareDerivedData?.(); }
   async update(d) { if (!this.isOwner) throw new Error(`sin permiso: ${this.name}`); mezclar(this._source, clon(d)); this.preparar(); this.parent?.preparar?.(); return this; }
   async delete() { (this.parent?.items ?? game.messages).delete(this.id); this.parent?.preparar(); await this._onDelete?.({}, game.user.id); return this; }
 }
@@ -56,7 +56,7 @@ class ChatMessage extends Documento {
   constructor(d) { super(d); this.author = game.user; this.speaker = d.speaker ?? {}; }
   get documentName() { return "ChatMessage"; } get isOwner() { return game.user.isGM || this.author === game.user; }
   static getSpeaker({ actor } = {}) { return { alias: actor?.name }; }
-  static async create(d) { const m = new ChatMessage(d); game.messages.set(m.id, m); await comoGM(async () => { for (const f of sim.alCrear) await f(m); }); return m; }
+  static async create(d) { /* Foundry corta los atributos con «[[» al guardar. */ const m = new ChatMessage({ ...d, content: d.content.replace(/(="[^"]*?\[\[)[^"]*"/g, '$1"') }); game.messages.set(m.id, m); await comoGM(async () => { for (const f of sim.alCrear) await f(m); }); return m; }
   static applyRollMode() {}
 }
 class Combatiente { constructor(d) { Object.assign(this, { flags: {}, initiative: null }, d); } get actorId() { return this.actor.id; } get isOwner() { return this.actor.isOwner; } getFlag(a, k) { return this.flags[k]; } async setFlag(a, k, v) { this.flags[k] = v; } }

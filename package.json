@@ -6,7 +6,7 @@
   "scripts": {
     "packs": "node tools/compilar-packs.mjs",
     "iconos": "node tools/iconos.mjs",
-    "check": "for f in porlastierrashundidas.mjs $(find module tools -name '*.mjs'); do node --check \"$f\" || exit 1; done && node tools/comprobar.mjs",
+    "check": "for f in porlastierrashundidas.mjs $(find module tools -name '*.mjs'); do node --check \"$f\" || exit 1; done && node tools/comprobar.mjs && node tools/trampas.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {

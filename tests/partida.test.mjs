@@ -27,6 +27,10 @@ test("fortuna: repetir gasta un punto, y el botón no se puede volver a pulsar",
   await assert.rejects(async () => { if (ver(B, m).querySelector('[data-plth="repetir"]').disabled) throw new Error("usado"); });
   ajustes.set("fortuna", "mas5"); sim.dados.push(13); await B.tirarAtributo(a, "fue", R0); await pulsar(B, ultimo(), "mas5"); assert.match(texto(ultimo()), /Éxito por 2/);
 });
+test("fortuna: también se repite una tirada con bonificadores", async () => {
+  const a = pj("guerrero", [B.itemHabilidad("alerta")]); sim.dados.push(20); await B.tirarAtributo(a, "sab", { ...R0, habilidad: "alerta" });
+  sim.dados.push(1); await pulsar(B, ultimo(), "repetir"); assert.match(texto(ultimo()), /Éxito/);
+});
 test("ayuda: con habilidad o fortuna suma a la siguiente tirada del compañero, una sola vez", async () => {
   const b = pj("picaro", [B.itemHabilidad("sigilo")]), a = pj(); a.dueno = null; b.dueno = jugador; jugador.character = b;
   sim.respuestas.push({ para: a.uuid, como: "fortuna" }); await B.ayudar(b, a.uuid); assert.equal(b.system.fortuna.value, 2);
@@ -45,8 +49,10 @@ test("un personaje aplica su daño, queda moribundo, se desangra y engaña a la 
   await B.encajar(a, 10); assert.equal(a.system.pg.value, -2); assert.ok(a.statuses.has("moribundo"));
   const c = new Combat([{ id: "a", actor: a }]); con(director); await c.startCombat(); await B.alCambiarCombate(c, { turn: 0 }); assert.equal(a.system.pg.value, -3);
   con(jugador); await pulsar(B, ultimo(), "enganar"); assert.deepEqual([a.system.pg.value, a.system.fortuna.value, a.statuses.has("moribundo"), a.statuses.has("estable")], [0, 2, false, true]);
+  await B.encajar(a, 4); await pulsar(B, ultimo(), "deshacer"); assert.deepEqual([a.system.pg.value, a.statuses.has("moribundo"), a.statuses.has("estable")], [0, false, true]);
   await B.encajar(a, 10); assert.ok(a.statuses.has("dead"));
 });
+test("dos golpes a la vez se suman", async () => { const a = pj(); await Promise.all([B.encajar(a, 5), B.encajar(a, 4)]); assert.equal(a.system.pg.value, 3); });
 test("un golpe se deshace, y Esquivar el filo lo anula", async () => {
   const a = pj(); await B.encajar(a, 5); await pulsar(B, ultimo(), "deshacer"); assert.equal(a.system.pg.value, 12);
   await a.ponEstado({ type: "estado", name: "Filo", system: { golpe: true } }); await B.encajar(a, 5); assert.equal(a.system.pg.value, 12); await B.encajar(a, 5); assert.equal(a.system.pg.value, 7);

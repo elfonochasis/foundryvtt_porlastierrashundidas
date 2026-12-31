@@ -43,7 +43,7 @@ export function gananciasDe(s, n) {
 export async function subirNivel(actor) {
   const s = actor.system, n = s.nivel + 1; if (n > 10) return avisa(t("El manual llega hasta el nivel 10.", "The rulebook stops at level 10."));
   if (!s.sube && !game.user.isGM) return avisa(t(`Le faltan ${s.sig - s.px} PX.`, `${s.sig - s.px} XP to go.`));
-  const g = gananciasDe(s, n), habs = actor.items.filter(i => i.type === "habilidad"), dotes = g.dote ? await indice("dotes") : [], con = s.at.con.mod, tenaz = actor.dote("tenaz") ? 1 : 0;
+  const g = gananciasDe(s, n), habs = actor.items.filter(i => i.type === "habilidad"), dotes = g.dote ? (await indice("dotes")).filter(d => !actor.dote(d.system.clave)) : [], con = s.at.con.mod, tenaz = actor.dote("tenaz") ? 1 : 0;
   const cat = C.opciones(C.HABILIDADES), selHab = (name, vacio) => `<select name="${name}">${vacio ? `<option value="">${vacio}</option>` : ""}<optgroup label="${t("Mejorar +2", "Improve +2")}">${habs.map(i => `<option value="+${i.id}">${i.name}</option>`).join("")}</optgroup><optgroup label="${t("Nueva", "New")}">${opcs(Object.fromEntries(Object.entries(cat).filter(([k]) => !habs.some(i => i.system.clave === k))))}</optgroup></select>`;
   const at = C.opciones(C.ATRIBUTOS);
   const v = await pregunta({ titulo: t(`${actor.name}, nivel ${n}`, `${actor.name}, level ${n}`), ok: t("Subir de nivel", "Gain the level"), icono: "fa-solid fa-angles-up", contenido: `<p>${t("Puntos de golpe", "Hit points")}: 1d${s.tabla.dg}${con + tenaz ? ` ${R.signo(con + tenaz)}` : ""}. ${t("Los 1 se repiten.", "Ones are rerolled.")}</p>

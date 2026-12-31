@@ -20,7 +20,8 @@ export class PLActor extends Actor {
   }
   getRollData() {
     const s = this.system, d = { ...super.getRollData(), nivel: this.nivelMagico };
-    if (this.esPJ) for (const [k, v] of Object.entries(s.at)) d[k] = v.mod; else d.dg = s.dados;
+    // La 14 lo pide antes de calcular los derivados.
+    if (this.esPJ) for (const [k, v] of Object.entries(s.at ?? {})) d[k] = v.mod; else d.dg = s.dados;
     return d;
   }
   /**

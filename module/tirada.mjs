@@ -114,7 +114,7 @@ ACCIONES.responder = async d => {
 /** ¡Ayuda! (28): con una habilidad, su bonificador; sin ella, un punto de fortuna da +2 (31). */
 export async function ayudar(actor, para) {
   if (!actor) return avisa(t("Selecciona la ficha de tu personaje.", "Select your character's token."));
-  const companeros = game.actors.filter(a => a.type === "personaje" && a.id !== actor.id && (a.hasPlayerOwner || a.isOwner)); para ??= objetivos()[0]?.uuid ?? companeros[0]?.uuid;
+  const companeros = game.actors.filter(a => a.type === "personaje" && a.id !== actor.id && (a.hasPlayerOwner || a.isOwner)); para ??= (objetivos().find(x => companeros.includes(x)) ?? companeros[0])?.uuid;
   if (!para) return avisa(t("No hay compañeros a los que ayudar.", "There is no companion to help."));
   const habs = habilidadesDe(actor), f = actor.system.fortuna.value, gran = actor.dote("gran-asistente"), op = { ...Object.fromEntries(habs.map(i => [i.id, `${i.name} ${S(2 * i.system.rango)}`])), ...(f ? { fortuna: t(`Un punto de fortuna ${S(gran ? 4 : 2)} (quedan ${f})`, `A fortune point ${S(gran ? 4 : 2)} (${f} left)`) } : {}) };
   if (!Object.keys(op).length) return avisa(t("Sin habilidad aplicable ni fortuna, no puede ayudar.", "With no fitting skill and no fortune, no help is possible."));
@@ -214,15 +214,19 @@ ACCIONES.herir = async d => {
   return true;
 };
 /** Aplica el daño: lo que anula un golpe, los PG y la magia que se gasta al recibirlo. Quien recibe un golpe pierde la concentración (45). */
-export async function encajar(actor, n) {
+const colas = new Map();
+export function encajar(actor, n) { // de uno en uno: dos golpes a la vez leerían los mismos PG
+  const turno = (colas.get(actor.uuid) ?? Promise.resolve()).catch(() => {}).then(() => golpe(actor, n)); colas.set(actor.uuid, turno); return turno;
+}
+async function golpe(actor, n) {
   const lineas = [], anula = actor.estados(s => s.golpe)[0]; let queda = n;
   if (n > 0 && anula) { lineas.push(t(`${anula.name} anula el golpe.`, `${anula.name} negates the blow.`)); await anula.delete(); queda = 0; }
   for (const e of actor.estados(s => s.aguante > 0)) { if (!queda) break; if (queda >= e.system.aguante) { await e.delete(); lineas.push(t(`${e.name} se disipa.`, `${e.name} fades.`)); } else { await e.update({ "system.aguante": e.system.aguante - queda }); lineas.push(t(`${e.name} aguantará ${e.system.aguante} de daño más.`, `${e.name} will last ${e.system.aguante} more damage.`)); } }
-  const antes = actor.system.pg.value, r = await actor.cambiarPG(-queda);
+  const antes = actor.system.pg.value, estable = actor.statuses.has("estable"), r = await actor.cambiarPG(-queda);
   if (queda > 0) await cortar(actor, lineas);
-  const fin = r.muerto ? (actor.esPJ ? t("Ha muerto.", "Dead.") : t("Cae vencida.", "Defeated.")) : r.cae ? t("Queda fuera de combate y pierde 1 PG por ronda.", "Out of the fight, losing 1 HP per round.") : "";
+  const fin = r.muerto && antes > r.ahora ? (actor.esPJ ? t("Ha muerto.", "Dead.") : t("Cae vencida.", "Defeated.")) : r.cae ? t("Queda fuera de combate y pierde 1 PG por ronda.", "Out of the fight, losing 1 HP per round.") : "";
   const escudo = queda > 0 && actor.esPJ && actor.dote("lucha-con-escudo") && actor.system.ca.escudo;
-  await nota(actor, { titulo: t("Daño", "Damage"), clase: queda ? "fallo" : "", texto: `${t(`${actor.name} pierde ${Math.max(0, antes - r.ahora)} PG.`, `${actor.name} loses ${Math.max(0, antes - r.ahora)} HP.`)} ${fin}`, lineas, botones: [escudo && { accion: "romperEscudo", para: "dueno", uuid: actor.uuid, item: escudo.id, pg: antes, icono: "fa-solid fa-shield-halved", texto: t("Romper el escudo e ignorarlo", "Break the shield, ignore it") }, { accion: "deshacer", para: "dueno", uuid: actor.uuid, pg: antes, icono: "fa-solid fa-rotate-left", texto: t("Deshacer", "Undo") }, ...(r.cae && actor.esPJ ? botonesMuerte(actor) : [])] });
+  await nota(actor, { titulo: t("Daño", "Damage"), clase: queda ? "fallo" : "", texto: `${t(`${actor.name} pierde ${Math.max(0, antes - r.ahora)} PG.`, `${actor.name} loses ${Math.max(0, antes - r.ahora)} HP.`)} ${fin}`, lineas, botones: [escudo && { accion: "romperEscudo", para: "dueno", uuid: actor.uuid, item: escudo.id, pg: antes, estable, icono: "fa-solid fa-shield-halved", texto: t("Romper el escudo e ignorarlo", "Break the shield, ignore it") }, { accion: "deshacer", para: "dueno", uuid: actor.uuid, pg: antes, estable, icono: "fa-solid fa-rotate-left", texto: t("Deshacer", "Undo") }, ...(r.cae && actor.esPJ ? botonesMuerte(actor) : [])] });
   return r;
 }
 /** Termina la magia que un lanzador mantenía con su concentración, la lleve quien la lleve. */
@@ -231,7 +235,7 @@ export async function cortar(lanzador, lineas = []) {
   let hubo = false; for (const a of todos) for (const e of a.estados(s => s.conc && s.origen === lanzador.uuid)) { hubo = true; await e.delete(); }
   if (hubo) lineas.push(t(`${lanzador.name} pierde la concentración.`, `${lanzador.name} loses concentration.`));
 }
-ACCIONES.deshacer = async d => { const a = await suelta(d.uuid); await a.update({ "system.pg.value": d.pg }); await a.toggleStatusEffect("dead", { active: false }); await a.cambiarPG(0); if (d.pg > 0) await a.toggleStatusEffect("moribundo", { active: false }); return true; };
+ACCIONES.deshacer = async d => { const a = await suelta(d.uuid); await a.update({ "system.pg.value": d.pg }); await a.toggleStatusEffect("dead", { active: false }); if (d.estable) await a.estabilizar(d.pg); else await a.cambiarPG(0); return true; };
 ACCIONES.romperEscudo = async d => { const a = await suelta(d.uuid), i = a.items.get(d.item); if (!i) return null; await i.delete(); await ACCIONES.deshacer(d); return nota(a, { titulo: t("Escudo roto", "Broken shield"), texto: t(`${i.name} se parte y ${a.name} no recibe daño.`, `${i.name} splits and ${a.name} takes no damage.`), pag: 20 }); };
 ACCIONES.enganar = async d => {
   const a = await suelta(d.uuid); if (!a.statuses.has("moribundo") || !await a.gastarFortuna()) return null;
@@ -260,13 +264,14 @@ const marcar = (m, clave) => (m.isOwner ? m.setFlag(ID, `usados.${clave}`, true)
 export function alRecibir(d) { if (game.user === game.users.activeGM && Array.isArray(d?.usado) && /^b\d+$/.test(d.usado[1])) { const m = game.messages.get(d.usado[0]); if (m?.flags?.[ID]) m.setFlag(ID, `usados.${d.usado[1]}`, true); } }
 export function prepararMensaje(m, html) {
   const caja = html.querySelector(".plth-chat"); if (!caja) return;
-  const usados = m.getFlag(ID, "usados") ?? {};
+  const usados = m.getFlag(ID, "usados") ?? {}, datos = m.getFlag(ID, "botones") ?? [];
   caja.querySelectorAll("[data-plth]").forEach((b, i) => {
-    const d = JSON.parse(b.dataset.datos || "{}"), clave = `b${i}`, doc = d.uuid ? fromUuidSync(d.uuid) : null, a = doc?.actor ?? doc;
+    const d = JSON.parse(datos[i] ?? "{}"), clave = `b${i}`, doc = d.uuid ? fromUuidSync(d.uuid) : null, a = doc?.actor ?? doc;
     if ((b.dataset.para === "dj" && !game.user.isGM) || (b.dataset.para === "dueno" && d.uuid && !a?.isOwner)) return void b.remove();
-    if (usados[clave]) { b.disabled = true; return; }
+    if (usados[clave] || datos[i] === undefined) { b.disabled = true; return; }
     b.addEventListener("click", async ev => {
-      ev.preventDefault(); b.disabled = true;
+      ev.preventDefault(); if (d.uuid && !await suelta(d.uuid)) return avisa(t("Ese personaje o criatura ya no existe.", "That character or creature no longer exists."));
+      if (b.disabled) return; b.disabled = true;
       let r = null; try { r = await ACCIONES[b.dataset.plth](d, m); } finally { if (r === null || r === undefined || b.dataset.una !== "true") b.disabled = false; }
       if (r !== null && r !== undefined && b.dataset.una === "true") await marcar(m, clave);
     });

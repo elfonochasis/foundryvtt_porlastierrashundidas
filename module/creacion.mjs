@@ -54,7 +54,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
     const f = this.ficha(), c = f.clase === "medida" ? R.clase({ clase: "medida", medida: this.actor.system.medida }) : C.CLASES[f.clase], habs = C.opciones(C.HABILIDADES), dotes = C.ajuste("dotes") || f.b.campeon ? await indice("dotes") : [], magias = await indice("magia"), nm = Object.fromEntries(magias.map(m => [m.system.clave, m.name]));
     const buenas = dotes.filter(d => d.type === "dote"), faltan = this.modo === "libreto" ? this.r.filter(x => x === null).length : this.dados.length ? 0 : 1;
     Object.assign(ctx, {
-      f, titulo: this.modo === "libreto" ? L(f.b.n) : t("Método rápido", "Quick method"), origen: L(f.b.origen) ?? "", intro: this.modo === "libreto" ? textoDeLibreto(this.libreto) : "", img: C.icono(this.libreto ? `lib-${this.libreto}` : `clase-${C.CLASES[f.clase] ? f.clase : "guerrero"}`), pag: this.modo === "libreto" ? f.b.pag : 11, faltan, listo: !faltan && f.elige.every(e => e.valor),
+      f, titulo: this.modo === "libreto" ? L(f.b.n) : t("Método rápido", "Quick method"), origen: L(f.b.origen) ?? "", intro: this.modo === "libreto" ? textoDeLibreto(this.libreto) : "", img: C.icono(this.libreto ? `lib-${this.libreto}` : `clase-${C.CLASES[f.clase] ? f.clase : "guerrero"}`), pag: this.modo === "libreto" ? f.b.pag : 11, faltan, listo: !faltan && f.elige.every(e => e.valor) && !(f.b.equipo.includes("eleccion") && !this.v.arma),
       atributos: ATS.map(k => ({ k, n: L(C.ATRIBUTOS[k]), a: L(C.ABREV[k]), v: f.at[k], mod: R.signo(R.mod(f.at[k])) })), clase: L(c.n), dg: c.dg,
       habilidades: Object.entries(f.h.reduce((m, h) => ({ ...m, [h]: (m[h] ?? 0) + 2 }), {})).map(([k, n]) => `${habs[k] ?? k} +${n}`), armas: f.a.map(a => `${t("Especialista", "Specialist")}: ${L(C.ARMAS_TIPO[a])}`), tretas: f.t.map(k => L(C.TRETAS[k].n)), hayArmas: f.a.length + f.t.length > 0, magias: f.m.map(k => nm[k] ?? k), equipo: f.b.equipo.split(" ").filter(Boolean).map(k => (k === "eleccion" ? L(C.ARMAS_TIPO[this.v.arma]) || t("Arma a tu elección", "Weapon of your choice") : k === "especializada" ? L(C.ARMAS_TIPO[f.a[0]]) : L(C.ARMAS_TIPO[k]) || { cota: t("Cota de mallas", "Chain mail"), coraza: t("Mallas y placa pectoral", "Mail and breastplate"), cuero: t("Cuero o pieles", "Leather or hides") }[k])).filter(Boolean),
       hayArma: f.b.equipo.includes("eleccion"), armasTipo: C.opciones(C.ARMAS_TIPO), atsAmigo: { "": t("Nadie todavía", "No one yet"), ...C.opciones(C.ATRIBUTOS) }, amigoDa: f.amigo ? L(C.ATRIBUTOS[f.amigo]) : "",
@@ -80,9 +80,14 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
     });
   }
 
+  /** Un doble clic no crea el equipo dos veces. */
   async terminar() {
+    if (this.ocupada) return null; this.ocupada = true;
+    try { return await this.crear(); } finally { this.ocupada = false; }
+  }
+  async crear() {
     const a = this.actor, v = this.v, f = this.ficha(), b = f.b, nv = Number(v.nivel), c = f.clase === "medida" ? R.clase({ clase: "medida", medida: a.system.medida }) : C.CLASES[f.clase];
-    if (this.modo === "libreto" && (this.r.includes(null) || f.elige.some(e => !e.valor))) return avisa(t("Quedan tablas o elecciones por completar.", "Some tables or choices are still open."));
+    if (this.modo === "libreto" && (this.r.includes(null) || f.elige.some(e => !e.valor) || (b.equipo.includes("eleccion") && !v.arma))) return avisa(t("Quedan tablas o elecciones por completar.", "Some tables or choices are still open."));
     if (this.modo === "rapido" && !this.dados.length) return avisa(t("Tira los atributos primero.", "Roll the ability scores first."));
     if (a.items.size && !await confirma(this.title, t("Se cambiarán los atributos y todo lo que lleva la hoja. ¿Seguir?", "Ability scores and everything on the sheet will be replaced. Go on?"))) return null;
     const items = [], toma = async (pack, clave, x = {}) => { const e = (await indice(pack)).find(i => i.system.clave === clave), d = e && (await fromUuid(e.uuid))?.toObject(); if (!d) return; delete d._id; delete d.folder; Object.assign(d.system, x); items.push(d); };
@@ -91,7 +96,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
     for (const k of f.m) await toma("magia", k);
     if (b.arcano && !f.m.includes("exorcismo")) await toma("magia", "exorcismo");
     for (const k of b.equipo.split(" ").filter(Boolean)) {
-      const arma = k === "eleccion" ? v.arma || "daga" : k === "especializada" ? f.a[0] : k;
+      const arma = k === "eleccion" ? v.arma : k === "especializada" ? f.a[0] : k;
       if (["cuero", "cota", "coraza"].includes(k)) await toma("equipo", k, { puesta: true }); else await toma("equipo", arma, { puesta: true });
     }
     if (items.some(i => i.system.municion && i.type === "arma")) await toma("equipo", "flechas");
