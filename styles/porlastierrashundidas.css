@@ -153,3 +153,8 @@
   .plth-escena:not(.plth-hondo) .plth-rotulo { left: 26%; right: 50px; top: 20px; } .plth-sondas span { font-size: 13px; } .porlastierrashundidas .plth-sondas button { padding-inline: 2px; } .porlastierrashundidas .plth-escena:not(.plth-hondo) .plth-retrato { right: 18px; width: 110px; height: 130px; } .plth-cuerpo.iguales { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .plth-mar, .plth-sondas li::before, .plth-fortuna button::before, .porlastierrashundidas .plth-usar { transition: none; } }
+
+/* Texto largo de un <prose-mirror toggled> cerrado: que crezca con la hoja en vez de quedarse en un recuadro con su propio scroll. */
+prose-mirror.inactive { height: auto; overflow: visible; }
+prose-mirror.inactive > .editor-content { position: relative; height: auto; overflow: visible; inset: auto; }
+prose-mirror.active { min-height: 260px; }
