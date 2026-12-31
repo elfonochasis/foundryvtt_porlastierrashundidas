@@ -36,7 +36,7 @@
 .porlastierrashundidas select option { background: var(--fondo); color: var(--luz); }
 .porlastierrashundidas input[type="number"] { padding-inline: 2px; text-align: center; appearance: textfield; }
 .porlastierrashundidas input:disabled { border-color: transparent; color: inherit; }
-.porlastierrashundidas input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--luz); --checkbox-checked-color: var(--luz); --checkbox-background-color: var(--fondo); --checkbox-border-color: var(--luz); color: var(--luz); }
+.porlastierrashundidas input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--luz); --checkbox-checked-color: var(--luz); --checkbox-background-color: #6d8aa3; --checkbox-border-color: var(--luz); color: var(--luz); }
 .porlastierrashundidas fieldset { border: 0; border-radius: 0; background: none; margin: 0 0 14px; padding: 0; min-width: 0; } .porlastierrashundidas legend { font: 400 19px var(--talla); padding: 0 0 6px; color: var(--luz); }
 .plth-campo { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; align-items: center; gap: 10px; margin-bottom: 8px; }
 .plth-check { display: flex; align-items: center; gap: 9px; min-height: 30px; padding: 3px 0; cursor: pointer; } .plth-check b { margin-left: auto; }
@@ -50,7 +50,7 @@
 .porlastierrashundidas .plth-nombre { display: inline; padding: 0; text-align: left; font-weight: 700; text-wrap: pretty; } .porlastierrashundidas .plth-nombre:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* ---- La página: una sola bajada ---- */
-.plth-pagina { position: relative; isolation: isolate; flex: 1; min-height: 0; overflow: hidden auto; container-type: inline-size; background: linear-gradient(var(--noche), var(--fondo) 720px, #040d1f) local; scrollbar-color: #3a5a78 transparent; scrollbar-width: auto; }
+.plth-pagina { position: relative; isolation: isolate; flex: 1; min-height: 0; overflow: hidden auto; container-type: inline-size; background: linear-gradient(var(--noche), var(--fondo) 720px, #040d1f) var(--fondo); scrollbar-color: #3a5a78 transparent; scrollbar-width: auto; }
 .plth-pagina > * { position: relative; }
 .plth-pagina > section, .plth-cuerpo { padding: 18px 40px 6px; } .plth-pagina > :last-child { padding-bottom: 48px; }
 
@@ -131,11 +131,11 @@
 
 /* ---- Mesa, batalla y diálogos ---- */
 .plth-teclas { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; margin-bottom: 10px; } .porlastierrashundidas .plth-teclas button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; text-align: left; border: 1px solid rgb(232 240 238 / .45); } .plth-teclas i { width: 20px; text-align: center; } .porlastierrashundidas .plth-teclas button:hover { background: var(--luz); color: var(--fondo); }
-.plth-gente li { flex-wrap: wrap; font-size: 15px; } .plth-gente .plth-que { flex: 1 1 150px; } .plth-gente .mal .plth-nombre { color: var(--brasa); } .plth-barra { padding: 2px 10px; border: 1px solid rgb(232 240 238 / .45); background: linear-gradient(90deg, rgb(127 163 160 / .4) var(--v), transparent 0); }
+.plth-gente li { flex-wrap: wrap; font-size: 15px; } .plth-gente .plth-que { flex: 1 1 130px; } .plth-gente .mal .plth-nombre { color: var(--brasa); } .plth-barra { padding: 2px 10px; border: 1px solid rgb(232 240 238 / .45); background: linear-gradient(90deg, rgb(127 163 160 / .4) var(--v), transparent 0); }
 .plth-batalla .plth-pagina { padding: 16px 0; } .plth-batalla .plth-pagina > p { padding: 0 28px; } .plth-batalla .plth-pagina > .plth-teclas { padding: 0 28px; } .plth-total { margin: 10px 0 !important; font-size: 18px; } .plth-total b, .plth-final b { font: 400 27px/1 var(--talla); } .plth-final { padding: 14px 28px !important; background: var(--velo); text-align: center; font-size: 19px; }
-.plth-dialogo .window-content { padding: 18px 22px !important; overflow-y: auto !important; } .plth-dialogo .form-footer { margin-top: 14px; } .porlastierrashundidas.plth-dialogo .form-footer button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; background: var(--luz); color: var(--fondo); font-size: 17px; } .porlastierrashundidas.plth-dialogo .form-footer button:hover { background: var(--verdin); }
+.plth-dialogo .window-content { padding: 18px 22px !important; overflow-y: auto !important; scrollbar-color: #3a5a78 transparent; } .plth-dialogo .form-footer { margin-top: 14px; } .porlastierrashundidas.plth-dialogo .form-footer button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; background: var(--luz); color: var(--fondo); font-size: 17px; } .porlastierrashundidas.plth-dialogo .form-footer button:hover { background: var(--verdin); }
 .plth-base { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--raya); } .plth-base strong { font: 400 44px/1 var(--talla); } .plth-base small { display: block; color: var(--bruma); font-size: 14px; }
-.plth-muchos { max-height: 260px; overflow-y: auto; columns: 2; } .plth-muchos legend { column-span: all; } .plth-elige { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .plth-elige label { cursor: pointer; } .plth-elige input { position: absolute; opacity: 0; } .plth-elige span { display: block; padding: 8px; text-align: center; border: 1px solid rgb(232 240 238 / .45); } .plth-elige :checked + span { background: var(--luz); color: var(--fondo); } .plth-elige :focus-visible + span { outline: 3px solid var(--verdin); outline-offset: 2px; }
+.plth-muchos { max-height: 260px; overflow-y: auto; scrollbar-color: #3a5a78 transparent; columns: 2; } .plth-muchos legend { column-span: all; } .plth-elige { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .plth-elige label { cursor: pointer; } .plth-elige input { position: absolute; opacity: 0; } .plth-elige span { display: block; padding: 8px; text-align: center; border: 1px solid rgb(232 240 238 / .45); } .plth-elige :checked + span { background: var(--luz); color: var(--fondo); } .plth-elige :focus-visible + span { outline: 3px solid var(--verdin); outline-offset: 2px; }
 
 /* ---- Chat ---- */
 .chat-message:has(.plth-chat) { padding: 0; overflow: hidden; background: #0a2044; border: 1px solid #1d3a5e; border-radius: 0; } .chat-message:has(.plth-chat) .message-header { padding: 4px 10px 0; color: #a9c0c6; } .chat-message:has(.plth-chat) .message-header * { color: #a9c0c6; }
