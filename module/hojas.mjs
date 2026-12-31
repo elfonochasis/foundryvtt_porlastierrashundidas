@@ -42,6 +42,11 @@ class HojaActor extends HandlebarsApplicationMixin(ActorSheetV2) {
   };
   edicion = false;
   _toggleDisabled(d) { super._toggleDisabled(d); libera(this); }
+  /** Un doble clic no tira, lanza ni gasta dos veces. */
+  async _onFirstRender(c, o) {
+    await super._onFirstRender(c, o); const una = "atributo salvacion habilidad atacar dosArmas lanzar usar dote descansar subir nuevo ayudar derrochar poder".split(" ");
+    this.element.addEventListener("click", ev => { if (ev.detail > 1 && una.includes(ev.target.closest("[data-action]")?.dataset.action)) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+  }
   get actor() { return this.document; }
   item(el) { return this.actor.items.get(el.closest("[data-item-id]")?.dataset.itemId); }
   comun() {

@@ -96,7 +96,7 @@ export async function importarManual() {
   const FP = foundry.applications.apps.FilePicker.implementation, barra = ui.notifications.info(t("Abriendo los PDF", "Opening the PDFs"), { progress: true }), nuevos = {}, raros = [];
   let hecho = 0; const paso = (pct, message) => barra.update?.({ pct: (hecho + pct) / archivos.length, message });
   const sube = async f => { const r = await FP.upload("data", CARPETA, f, {}, { notify: false }); if (!r?.path) throw new Error(t(`No se pudo guardar ${f.name}. Comprueba que tu usuario puede subir archivos.`, `Could not save ${f.name}. Check that your user may upload files.`)); return r.path; };
-  const escena = async (titulo, c, archivo) => { const src = await sube(await webp(c, archivo)); if (!game.scenes.getName(titulo)) await Scene.implementation.create({ name: titulo, width: c.width, height: c.height, padding: 0, background: { src }, grid: { type: 0 }, tokenVision: false, fog: { exploration: false } }); };
+  const escena = async (titulo, c, archivo) => { const src = await sube(await webp(c, archivo)); if (!game.scenes.getName(titulo)) await Scene.implementation.create({ name: titulo, width: c.width, height: c.height, padding: 0, background: { src }, levels: [{ name: titulo, background: { src } }] /* la 14 lo lee del nivel; la 13, de la escena */, grid: { type: 0 }, tokenVision: false, fog: { exploration: false } }); };
   try {
     await FP.createDirectory("data", CARPETA).catch(() => { /* ya existe */ });
     for (const archivo of archivos) {
@@ -128,7 +128,7 @@ export async function importarManual() {
           } else if (pdf.numPages === 1) { const titulo = tituloMapa(archivo.name); paso(0.2, titulo); if (v.mapas) await escena(titulo, await pinta(1, 2600 / pags[0].view[3]), `${slug(titulo)}.webp`); }
           else raros.push(archivo.name);
         }
-      } finally { await tarea.destroy(); URL.revokeObjectURL(url); }
+      } catch (err) { if (err.name !== "InvalidPDFException") throw err; raros.push(archivo.name); } finally { await tarea.destroy(); URL.revokeObjectURL(url); }
       hecho++;
     }
     if (Object.keys(nuevos).length) { await sube(new File([JSON.stringify({ ...textos, ...nuevos })], "textos.json", { type: "application/json" })); await game.settings.set(ID, "textos", Date.now()); await cargarTextos(); }

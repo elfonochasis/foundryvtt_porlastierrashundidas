@@ -22,6 +22,8 @@ https://github.com/elfonochasis/foundryvtt_porlastierrashundidas/releases/latest
 
 Cada commit en `main` publica una versión nueva y Foundry avisa de la actualización.
 
+La [wiki](https://github.com/elfonochasis/foundryvtt_porlastierrashundidas/blob/main/docs/wiki/Home.md) explica cómo se usa, página a página.
+
 ## La hoja
 
 Una sola bajada: cielo, ciudad en ruinas y un mar cada vez más hondo. **El mar sube cuando pierdes puntos de golpe** y ahoga la ciudad del fondo: a 0 solo queda una franja de cielo y a −10 lo cubre todo. Los atributos son sondas: cuelgan más cuanto más valen. El retrato toma el tono de la escena y recupera sus colores al señalarlo. Los PG, la CA, la iniciativa, los ataques, la fortuna y los conjuros del día quedan siempre arriba al desplazar la hoja. Las decisiones están en [`DESIGN.md`](DESIGN.md).

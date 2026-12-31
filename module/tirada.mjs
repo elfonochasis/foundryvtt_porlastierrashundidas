@@ -214,7 +214,11 @@ ACCIONES.herir = async d => {
   return true;
 };
 /** Aplica el daño: lo que anula un golpe, los PG y la magia que se gasta al recibirlo. Quien recibe un golpe pierde la concentración (45). */
-export async function encajar(actor, n) {
+const colas = new Map();
+export function encajar(actor, n) { // de uno en uno: dos golpes a la vez leerían los mismos PG
+  const turno = (colas.get(actor.uuid) ?? Promise.resolve()).catch(() => {}).then(() => golpe(actor, n)); colas.set(actor.uuid, turno); return turno;
+}
+async function golpe(actor, n) {
   const lineas = [], anula = actor.estados(s => s.golpe)[0]; let queda = n;
   if (n > 0 && anula) { lineas.push(t(`${anula.name} anula el golpe.`, `${anula.name} negates the blow.`)); await anula.delete(); queda = 0; }
   for (const e of actor.estados(s => s.aguante > 0)) { if (!queda) break; if (queda >= e.system.aguante) { await e.delete(); lineas.push(t(`${e.name} se disipa.`, `${e.name} fades.`)); } else { await e.update({ "system.aguante": e.system.aguante - queda }); lineas.push(t(`${e.name} aguantará ${e.system.aguante} de daño más.`, `${e.name} will last ${e.system.aguante} more damage.`)); } }

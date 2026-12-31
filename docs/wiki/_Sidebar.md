@@ -1,0 +1,16 @@
+**[Por las Tierras Hundidas](Home.md)**
+
+- [Instalación](Instalación.md)
+- [Primera partida](Primera-partida.md)
+- [La hoja de personaje](Hoja-de-personaje.md)
+- [Crear un personaje](Crear-un-personaje.md)
+- [Tiradas y combate](Tiradas-y-combate.md)
+- [Magia](Magia.md)
+- [Mesa del director](Mesa-del-director.md)
+- [Batallas y espíritus](Batallas-y-espíritus.md)
+- [Compendios](Compendios.md)
+- [Textos y mapas de tus PDF](Importar-de-tus-PDF.md)
+- [Ajustes y reglas opcionales](Ajustes.md)
+- [Qué hace solo el sistema](Automatizaciones.md)
+- [Dudas del manual y cómo se resuelven](Dudas-del-manual.md)
+- [Problemas frecuentes y cómo avisar de un error](Problemas-frecuentes.md)
