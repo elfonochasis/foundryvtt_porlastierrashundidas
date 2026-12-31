@@ -9,9 +9,10 @@ export const avisa = texto => { ui.notifications.warn(texto); return null; };
 
 /** Botón de tarjeta: {accion, icono, texto, para: "dj"|"dueno", una: solo se pulsa una vez, uuid, ...datos}. */
 export async function nota(actor, datos, { flags = {}, modo, rolls } = {}) {
-  const botones = (datos.botones ?? []).filter(Boolean).map(({ accion, icono, texto, para = "", una = true, ...resto }) => ({ accion, icono, texto, para, una, datos: JSON.stringify(resto) }));
+  // Los datos de los botones van en las banderas: al guardar un mensaje, Foundry corta cualquier atributo que lleve «[[».
+  const datosBotones = [], botones = (datos.botones ?? []).filter(Boolean).map(({ accion, icono, texto, para = "", una = true, ...resto }) => { datosBotones.push(JSON.stringify(resto)); return { accion, icono, texto, para, una }; });
   const lineas = (datos.lineas ?? []).filter(Boolean);
-  const mensaje = { speaker: ChatMessage.getSpeaker(actor ? { actor } : {}), content: await pintar("chat", { ...datos, lineas, botones, retrato: actor?.img, quien: actor?.name }), flags: { [ID]: { actor: actor?.uuid ?? null, ...flags } } };
+  const mensaje = { speaker: ChatMessage.getSpeaker(actor ? { actor } : {}), content: await pintar("chat", { ...datos, lineas, botones, retrato: actor?.img, quien: actor?.name }), flags: { [ID]: { actor: actor?.uuid ?? null, botones: datosBotones, ...flags } } };
   if (rolls?.length) Object.assign(mensaje, { rolls, sound: CONFIG.sounds?.dice });
   return ChatMessage.create(aplicarModo(mensaje, modo));
 }

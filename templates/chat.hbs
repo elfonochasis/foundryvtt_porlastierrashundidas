@@ -5,6 +5,6 @@
   {{#if desglose}}<p class="plth-pista">{{desglose}}</p>{{/if}}
   {{#if texto}}<p>{{texto}}</p>{{/if}}
   {{#each lineas}}<p class="plth-linea">{{{this}}}</p>{{/each}}
-  {{#if botones}}<div class="plth-botones">{{#each botones}}<button type="button" data-plth="{{accion}}" data-para="{{para}}" data-una="{{una}}" data-datos="{{datos}}"><i class="{{icono}}" inert></i> {{texto}}</button>{{/each}}</div>{{/if}}
+  {{#if botones}}<div class="plth-botones">{{#each botones}}<button type="button" data-plth="{{accion}}" data-para="{{para}}" data-una="{{una}}"><i class="{{icono}}" inert></i> {{texto}}</button>{{/each}}</div>{{/if}}
   {{#if pag}}<footer>{{plt "Pág." "P."}} {{pag}}</footer>{{/if}}
 </div>

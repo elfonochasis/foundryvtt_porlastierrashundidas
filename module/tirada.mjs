@@ -114,7 +114,7 @@ ACCIONES.responder = async d => {
 /** ¡Ayuda! (28): con una habilidad, su bonificador; sin ella, un punto de fortuna da +2 (31). */
 export async function ayudar(actor, para) {
   if (!actor) return avisa(t("Selecciona la ficha de tu personaje.", "Select your character's token."));
-  const companeros = game.actors.filter(a => a.type === "personaje" && a.id !== actor.id && (a.hasPlayerOwner || a.isOwner)); para ??= objetivos()[0]?.uuid ?? companeros[0]?.uuid;
+  const companeros = game.actors.filter(a => a.type === "personaje" && a.id !== actor.id && (a.hasPlayerOwner || a.isOwner)); para ??= (objetivos().find(x => companeros.includes(x)) ?? companeros[0])?.uuid;
   if (!para) return avisa(t("No hay compañeros a los que ayudar.", "There is no companion to help."));
   const habs = habilidadesDe(actor), f = actor.system.fortuna.value, gran = actor.dote("gran-asistente"), op = { ...Object.fromEntries(habs.map(i => [i.id, `${i.name} ${S(2 * i.system.rango)}`])), ...(f ? { fortuna: t(`Un punto de fortuna ${S(gran ? 4 : 2)} (quedan ${f})`, `A fortune point ${S(gran ? 4 : 2)} (${f} left)`) } : {}) };
   if (!Object.keys(op).length) return avisa(t("Sin habilidad aplicable ni fortuna, no puede ayudar.", "With no fitting skill and no fortune, no help is possible."));
@@ -260,9 +260,9 @@ const marcar = (m, clave) => (m.isOwner ? m.setFlag(ID, `usados.${clave}`, true)
 export function alRecibir(d) { if (game.user === game.users.activeGM && Array.isArray(d?.usado) && /^b\d+$/.test(d.usado[1])) { const m = game.messages.get(d.usado[0]); if (m?.flags?.[ID]) m.setFlag(ID, `usados.${d.usado[1]}`, true); } }
 export function prepararMensaje(m, html) {
   const caja = html.querySelector(".plth-chat"); if (!caja) return;
-  const usados = m.getFlag(ID, "usados") ?? {};
+  const usados = m.getFlag(ID, "usados") ?? {}, datos = m.getFlag(ID, "botones") ?? [];
   caja.querySelectorAll("[data-plth]").forEach((b, i) => {
-    const d = JSON.parse(b.dataset.datos || "{}"), clave = `b${i}`, doc = d.uuid ? fromUuidSync(d.uuid) : null, a = doc?.actor ?? doc;
+    const d = JSON.parse(datos[i] ?? "{}"), clave = `b${i}`, doc = d.uuid ? fromUuidSync(d.uuid) : null, a = doc?.actor ?? doc;
     if ((b.dataset.para === "dj" && !game.user.isGM) || (b.dataset.para === "dueno" && d.uuid && !a?.isOwner)) return void b.remove();
     if (usados[clave]) { b.disabled = true; return; }
     b.addEventListener("click", async ev => {
