@@ -49,6 +49,7 @@ test("un personaje aplica su daño, queda moribundo, se desangra y engaña a la 
   await B.encajar(a, 10); assert.equal(a.system.pg.value, -2); assert.ok(a.statuses.has("moribundo"));
   const c = new Combat([{ id: "a", actor: a }]); con(director); await c.startCombat(); await B.alCambiarCombate(c, { turn: 0 }); assert.equal(a.system.pg.value, -3);
   con(jugador); await pulsar(B, ultimo(), "enganar"); assert.deepEqual([a.system.pg.value, a.system.fortuna.value, a.statuses.has("moribundo"), a.statuses.has("estable")], [0, 2, false, true]);
+  await B.encajar(a, 4); await pulsar(B, ultimo(), "deshacer"); assert.deepEqual([a.system.pg.value, a.statuses.has("moribundo"), a.statuses.has("estable")], [0, false, true]);
   await B.encajar(a, 10); assert.ok(a.statuses.has("dead"));
 });
 test("un golpe se deshace, y Esquivar el filo lo anula", async () => {

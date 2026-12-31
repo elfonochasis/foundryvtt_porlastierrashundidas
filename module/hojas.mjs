@@ -166,7 +166,7 @@ export class HojaCriatura extends HojaActor {
     classes: ["plth-criatura"], position: { width: 640, height: 760 },
     actions: {
       atacar(ev, el) { return atacar(this.actor, this.item(el) ?? this.actor.system.ataques[Number(el.dataset.i)], { rapido: ev.shiftKey }); },
-      poder(ev, el) { return poder(this.actor, this.actor.system.poderes[Number(el.dataset.i)]); }, iniciativa() { return nota(this.actor, { titulo: t("Iniciativa", "Initiative"), texto: `${this.actor.system.iniciativa}`, pag: 32 }); },
+      poder(ev, el) { return poder(this.actor, this.actor.system.poderes[Number(el.dataset.i)]); },
       async mas(ev, el) { const k = el.dataset.lista, l = this.actor.toObject().system[k]; l.push(k === "ataques" ? { n: t("Ataque", "Attack"), dano: "1d6" } : { n: t("Poder", "Power") }); return this.actor.update({ [`system.${k}`]: l }); },
       async menos(ev, el) { const k = el.dataset.lista, l = this.actor.toObject().system[k]; l.splice(Number(el.dataset.i), 1); return this.actor.update({ [`system.${k}`]: l }); },
       async tirarPG() { const r = await tira(this.actor.system.dg); await this.actor.update({ "system.pg": { value: Math.max(1, r.total), max: Math.max(1, r.total) } }); }, golpear() { return pregunta({ titulo: t(`Daño a ${this.actor.name}`, `Damage ${this.actor.name}`), contenido: campo(t("Puntos", "Points"), numero("n", 1, 'min="0"')) }).then(v => v && encajar(this.actor, Math.max(0, Math.trunc(Number(v.n)) || 0))); }

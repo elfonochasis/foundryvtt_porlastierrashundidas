@@ -218,11 +218,11 @@ export async function encajar(actor, n) {
   const lineas = [], anula = actor.estados(s => s.golpe)[0]; let queda = n;
   if (n > 0 && anula) { lineas.push(t(`${anula.name} anula el golpe.`, `${anula.name} negates the blow.`)); await anula.delete(); queda = 0; }
   for (const e of actor.estados(s => s.aguante > 0)) { if (!queda) break; if (queda >= e.system.aguante) { await e.delete(); lineas.push(t(`${e.name} se disipa.`, `${e.name} fades.`)); } else { await e.update({ "system.aguante": e.system.aguante - queda }); lineas.push(t(`${e.name} aguantará ${e.system.aguante} de daño más.`, `${e.name} will last ${e.system.aguante} more damage.`)); } }
-  const antes = actor.system.pg.value, r = await actor.cambiarPG(-queda);
+  const antes = actor.system.pg.value, estable = actor.statuses.has("estable"), r = await actor.cambiarPG(-queda);
   if (queda > 0) await cortar(actor, lineas);
   const fin = r.muerto ? (actor.esPJ ? t("Ha muerto.", "Dead.") : t("Cae vencida.", "Defeated.")) : r.cae ? t("Queda fuera de combate y pierde 1 PG por ronda.", "Out of the fight, losing 1 HP per round.") : "";
   const escudo = queda > 0 && actor.esPJ && actor.dote("lucha-con-escudo") && actor.system.ca.escudo;
-  await nota(actor, { titulo: t("Daño", "Damage"), clase: queda ? "fallo" : "", texto: `${t(`${actor.name} pierde ${Math.max(0, antes - r.ahora)} PG.`, `${actor.name} loses ${Math.max(0, antes - r.ahora)} HP.`)} ${fin}`, lineas, botones: [escudo && { accion: "romperEscudo", para: "dueno", uuid: actor.uuid, item: escudo.id, pg: antes, icono: "fa-solid fa-shield-halved", texto: t("Romper el escudo e ignorarlo", "Break the shield, ignore it") }, { accion: "deshacer", para: "dueno", uuid: actor.uuid, pg: antes, icono: "fa-solid fa-rotate-left", texto: t("Deshacer", "Undo") }, ...(r.cae && actor.esPJ ? botonesMuerte(actor) : [])] });
+  await nota(actor, { titulo: t("Daño", "Damage"), clase: queda ? "fallo" : "", texto: `${t(`${actor.name} pierde ${Math.max(0, antes - r.ahora)} PG.`, `${actor.name} loses ${Math.max(0, antes - r.ahora)} HP.`)} ${fin}`, lineas, botones: [escudo && { accion: "romperEscudo", para: "dueno", uuid: actor.uuid, item: escudo.id, pg: antes, estable, icono: "fa-solid fa-shield-halved", texto: t("Romper el escudo e ignorarlo", "Break the shield, ignore it") }, { accion: "deshacer", para: "dueno", uuid: actor.uuid, pg: antes, estable, icono: "fa-solid fa-rotate-left", texto: t("Deshacer", "Undo") }, ...(r.cae && actor.esPJ ? botonesMuerte(actor) : [])] });
   return r;
 }
 /** Termina la magia que un lanzador mantenía con su concentración, la lleve quien la lleve. */
@@ -231,7 +231,7 @@ export async function cortar(lanzador, lineas = []) {
   let hubo = false; for (const a of todos) for (const e of a.estados(s => s.conc && s.origen === lanzador.uuid)) { hubo = true; await e.delete(); }
   if (hubo) lineas.push(t(`${lanzador.name} pierde la concentración.`, `${lanzador.name} loses concentration.`));
 }
-ACCIONES.deshacer = async d => { const a = await suelta(d.uuid); await a.update({ "system.pg.value": d.pg }); await a.toggleStatusEffect("dead", { active: false }); await a.cambiarPG(0); if (d.pg > 0) await a.toggleStatusEffect("moribundo", { active: false }); return true; };
+ACCIONES.deshacer = async d => { const a = await suelta(d.uuid); await a.update({ "system.pg.value": d.pg }); await a.toggleStatusEffect("dead", { active: false }); if (d.estable) await a.estabilizar(d.pg); else await a.cambiarPG(0); return true; };
 ACCIONES.romperEscudo = async d => { const a = await suelta(d.uuid), i = a.items.get(d.item); if (!i) return null; await i.delete(); await ACCIONES.deshacer(d); return nota(a, { titulo: t("Escudo roto", "Broken shield"), texto: t(`${i.name} se parte y ${a.name} no recibe daño.`, `${i.name} splits and ${a.name} takes no damage.`), pag: 20 }); };
 ACCIONES.enganar = async d => {
   const a = await suelta(d.uuid); if (!a.statuses.has("moribundo") || !await a.gastarFortuna()) return null;
