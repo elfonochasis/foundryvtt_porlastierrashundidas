@@ -23,6 +23,9 @@ async function elegirImagen() {
 /** «-5» resta, «+5» suma y «5» fija. */
 export function relativo(texto, actual) { const x = String(texto).trim().replace("−", "-"), n = Number(x); return x === "" || Number.isNaN(n) ? null : Math.trunc(/^[+-]/.test(x) ? actual + n : n); }
 
+/** Foundry desactiva todos los botones de una hoja que no se puede editar, como las de un compendio: estos no cambian el documento. */
+const libera = hoja => { for (const b of hoja.element.querySelectorAll('button:is([data-action="comprar"], [data-action="aprender"], [data-action="contar"], [data-action="abrir"], [data-action="ir"], [data-action="compendio"])')) b.disabled = false; };
+
 class HojaActor extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: [ID, "plth-hoja"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
@@ -38,6 +41,7 @@ class HojaActor extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
   };
   edicion = false;
+  _toggleDisabled(d) { super._toggleDisabled(d); libera(this); }
   get actor() { return this.document; }
   item(el) { return this.actor.items.get(el.closest("[data-item-id]")?.dataset.itemId); }
   comun() {
@@ -208,6 +212,7 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
       circMas() { const l = this.item.toObject().system.circ; return this.item.update({ "system.circ": [...l, { n: "", v: 1, en: "atributos" }] }); }, circMenos(ev, el) { const l = this.item.toObject().system.circ; l.splice(Number(el.dataset.i), 1); return this.item.update({ "system.circ": l }); } }
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [""] } };
+  _toggleDisabled(d) { super._toggleDisabled(d); libera(this); }
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o), i = this.item, s = i.system, y = i.type, precio = "precio" in s;
     return Object.assign(ctx, {
