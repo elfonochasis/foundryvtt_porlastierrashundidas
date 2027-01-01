@@ -9,6 +9,7 @@ import { botonesMuerte } from "./documentos.mjs";
 import { textoDelManual } from "./manual.mjs";
 import { avisa, campo, confirma, esc, miPersonaje, nota, numero, objetivos, pregunta, tira } from "./tarjetas.mjs";
 
+import { delFormulario, listaViva } from "./guardado.mjs";
 const { ID, RUTA, t, L } = C, S = R.signo;
 const { HandlebarsApplicationMixin } = foundry.applications.api, { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
 const enriquecer = (doc, v) => foundry.applications.ux.TextEditor.implementation.enrichHTML(v ?? "", { relativeTo: doc, secrets: doc.isOwner });
@@ -27,6 +28,8 @@ export function relativo(texto, actual) { const x = String(texto).trim().replace
 const libera = hoja => { for (const b of hoja.element.querySelectorAll('button:is([data-action="comprar"], [data-action="aprender"], [data-action="contar"], [data-action="abrir"], [data-action="ir"], [data-action="compendio"])')) b.disabled = false; };
 
 class HojaActor extends HandlebarsApplicationMixin(ActorSheetV2) {
+  /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
+  _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
   static DEFAULT_OPTIONS = {
     classes: [ID, "plth-hoja"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
@@ -176,8 +179,8 @@ export class HojaCriatura extends HojaActor {
     actions: {
       atacar(ev, el) { return atacar(this.actor, this.item(el) ?? this.actor.system.ataques[Number(el.dataset.i)], { rapido: ev.shiftKey }); },
       poder(ev, el) { return poder(this.actor, this.actor.system.poderes[Number(el.dataset.i)]); },
-      async mas(ev, el) { const k = el.dataset.lista, l = this.actor.toObject().system[k]; l.push(k === "ataques" ? { n: t("Ataque", "Attack"), dano: "1d6" } : { n: t("Poder", "Power") }); return this.actor.update({ [`system.${k}`]: l }); },
-      async menos(ev, el) { const k = el.dataset.lista, l = this.actor.toObject().system[k]; l.splice(Number(el.dataset.i), 1); return this.actor.update({ [`system.${k}`]: l }); },
+      async mas(ev, el) { const k = el.dataset.lista, l = listaViva(this, `system.${k}`); l.push(k === "ataques" ? { n: t("Ataque", "Attack"), dano: "1d6" } : { n: t("Poder", "Power") }); return this.actor.update({ [`system.${k}`]: l }); },
+      async menos(ev, el) { const k = el.dataset.lista, l = listaViva(this, `system.${k}`); l.splice(Number(el.dataset.i), 1); return this.actor.update({ [`system.${k}`]: l }); },
       async tirarPG() { const r = await tira(this.actor.system.dg); await this.actor.update({ "system.pg": { value: Math.max(1, r.total), max: Math.max(1, r.total) } }); }, golpear() { return pregunta({ titulo: t(`Daño a ${this.actor.name}`, `Damage ${this.actor.name}`), contenido: campo(t("Puntos", "Points"), numero("n", 1, 'min="0"')) }).then(v => v && encajar(this.actor, Math.max(0, Math.trunc(Number(v.n)) || 0))); }
     }
   };
@@ -211,10 +214,12 @@ async function comprar() {
   return nota(a, { titulo: t("Compra", "Purchase"), texto: t(`${a.name} paga ${R.precio(i.system.precio * n)} por ${i.name}${n > 1 ? ` ×${n}` : ""}.`, `${a.name} pays ${R.precio(i.system.precio * n)} for ${i.name}${n > 1 ? ` ×${n}` : ""}.`), pag: i.system.pagina });
 }
 export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
+  /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
+  _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
   static DEFAULT_OPTIONS = {
     classes: [ID, "plth-objeto"], position: { width: 560, height: 640 }, window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
     actions: { elegirImagen, comprar, aprender() { const a = miPersonaje(); return a ? aprender(a, this.item) : avisa(t("Selecciona la ficha de tu personaje.", "Select your character's token.")); }, contar() { return nota(this.item.actor, { titulo: this.item.name, texto: textoPlano(textoDelManual(this.item) || this.item.system.descripcion), pag: this.item.system.pagina }); },
-      circMas() { const l = this.item.toObject().system.circ; return this.item.update({ "system.circ": [...l, { n: "", v: 1, en: "atributos" }] }); }, circMenos(ev, el) { const l = this.item.toObject().system.circ; l.splice(Number(el.dataset.i), 1); return this.item.update({ "system.circ": l }); } }
+      circMas() { const l = listaViva(this, "system.circ"); return this.item.update({ "system.circ": [...l, { n: "", v: 1, en: "atributos" }] }); }, circMenos(ev, el) { const l = listaViva(this, "system.circ"); l.splice(Number(el.dataset.i), 1); return this.item.update({ "system.circ": l }); } }
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [""] } };
   _toggleDisabled(d) { super._toggleDisabled(d); libera(this); }
