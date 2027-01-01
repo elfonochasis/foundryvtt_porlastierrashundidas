@@ -7,7 +7,7 @@ Todo el texto del sistema está en [`lang/es.json`](https://github.com/elfonocha
 3. Añade el idioma a `languages` en `system.json`.
 4. Mándalo como *pull request* o adjúntalo en una [incidencia](https://github.com/elfonochasis/foundryvtt_porlastierrashundidas/issues).
 
-- Las claves `porlastierrashundidas.Datos` son las tablas y listas de reglas; `porlastierrashundidas.UI`, el resto de la interfaz.
+- `PLTH` es la interfaz y `porlastierrashundidas.Datos`, las tablas; `porlastierrashundidas.Par` son los textos que el código guarda en español e inglés (la clave es un resumen del texto español).
 - Las formas con `.one` y `.other` son el singular y el plural.
 - La ventana de soporte se traduce con el bloque `"elfonochasis-soporte"`, con las claves de `TEXTOS` en `module/soporte.mjs`.
 - Los compendios se traducen aparte, con el módulo Babele.
