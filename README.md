@@ -26,6 +26,8 @@ Cada commit en `main` publica una versión nueva y Foundry avisa de la actualiza
 
 La [wiki](https://github.com/elfonochasis/foundryvtt_porlastierrashundidas/blob/main/docs/wiki/Home.md) explica cómo se usa, página a página.
 
+La [wiki](https://github.com/elfonochasis/foundryvtt_porlastierrashundidas/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
+
 ## La hoja
 
 Una sola bajada: cielo, ciudad en ruinas y un mar cada vez más hondo. **El mar sube cuando pierdes puntos de golpe** y ahoga la ciudad del fondo: a 0 solo queda una franja de cielo y a −10 lo cubre todo. Los atributos son sondas: cuelgan más cuanto más valen. El retrato toma el tono de la escena y recupera sus colores al señalarlo. Los PG, la CA, la iniciativa, los ataques, la fortuna y los conjuros del día quedan siempre arriba al desplazar la hoja. Las decisiones están en [`DESIGN.md`](DESIGN.md).
@@ -97,6 +99,10 @@ El sistema no reparte la prosa del manual, sus ilustraciones ni sus mapas. Si ti
 - **Parálisis:** salva contra veneno, como dice la página 9.
 - **Criaturas a 0 PG:** quedan vencidas. Solo los personajes se desangran.
 - **Exorcismo de los arcanos:** se lanza tantas veces al día como el nivel, aunque su clase no lance conjuros.
+
+## Traducir
+
+Todo el texto del sistema está en `lang/es.json`. Para traducirlo, copia ese archivo como `lang/xx.json` (con el código del idioma), traduce los textos sin tocar las claves ni lo que va entre llaves, como `{nombre}`, y añádelo a `languages` en `system.json`. Los pasos y detalles están en la [wiki](https://github.com/elfonochasis/foundryvtt_porlastierrashundidas/wiki/Traducir). Las traducciones son bienvenidas como *pull request*.
 
 ## Soporte y otros sistemas
 
