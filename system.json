@@ -284,5 +284,6 @@
   "download": "https://github.com/elfonochasis/foundryvtt_porlastierrashundidas/releases/latest/download/porlastierrashundidas.zip",
   "license": "LICENSE.txt",
   "bugs": "https://github.com/elfonochasis/foundryvtt_porlastierrashundidas/issues",
-  "readme": "https://github.com/elfonochasis/foundryvtt_porlastierrashundidas#readme"
+  "readme": "https://github.com/elfonochasis/foundryvtt_porlastierrashundidas#readme",
+  "media": [{"type": "cover", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_porlastierrashundidas/main/docs/capturas/hoja.jpg"}, {"type": "screenshot", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_porlastierrashundidas/main/docs/capturas/hoja.jpg"}]
 }
