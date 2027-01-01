@@ -14,3 +14,4 @@
 - [Qué hace solo el sistema](Automatizaciones.md)
 - [Dudas del manual y cómo se resuelven](Dudas-del-manual.md)
 - [Problemas frecuentes y cómo avisar de un error](Problemas-frecuentes.md)
+- [Traducir](Traducir.md)

@@ -10,9 +10,10 @@ import { abrirMesa, refrescarMesa } from "./module/mesa.mjs";
 import { cargarTextos, importarManual } from "./module/manual.mjs";
 import { avisa, miPersonaje } from "./module/tarjetas.mjs";
 import { registrarSoporte } from "./module/soporte.mjs";
+import { D } from "./module/i18n.mjs";
 
 const { ID, RUTA, t } = C;
-registrarSoporte({ id: ID, tipo: "system", titulo: "Por las Tierras Hundidas", repo: "https://github.com/elfonochasis/foundryvtt_porlastierrashundidas" });
+registrarSoporte({ id: ID, tipo: "system", titulo: D("porlastierrashundidas.Datos._.PorLasTierrasHundidas", "Por las Tierras Hundidas"), repo: "https://github.com/elfonochasis/foundryvtt_porlastierrashundidas" });
 ACCIONES.regalo = regalo;
 
 Hooks.once("init", () => {

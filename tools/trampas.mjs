@@ -66,6 +66,24 @@ if (claves.es) {
   busca(vistas, /\{\{\{?\s*localize\s+["']([\w.-]+)["']/g, usa);
 }
 
+/* ---- Texto fijo: todo lo visible pasa por lang/es.json ---- */
+if (!(m.languages ?? []).some(l => l.lang === "en")) avisos.push(`${nombre}: sin idioma «en». Foundry recurre al inglés cuando falta el idioma del usuario y enseñaría las claves: declara «en» apuntando a lang/es.json mientras no haya traducción`);
+const letra = /[A-Za-zÁÉÍÓÚÜáéíóúüÑñ¿¡]{2,}/;
+for (const f of vistas) {
+  const t = lee(f).replace(/\{\{!--[\s\S]*?--\}\}|\{\{![\s\S]*?\}\}|<!--[\s\S]*?-->/g, c => c.replace(/[^\n]/g, " ")).replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, c => c.replace(/[^\n]/g, " ")).replace(/\{\{[\s\S]*?\}\}/g, c => c.replace(/[^\n]/g, "\u0000"));
+  const fijos = [];
+  for (const x of t.matchAll(/>([^<>]+)</g)) if (letra.test(x[1].replace(/&\w+;/g, "")) && !visto(lee(f), x.index)) fijos.push([linea(t, x.index), x[1].replace(/\u0000+/g, "…").trim()]);
+  for (const x of t.matchAll(/\s(?:title|placeholder|aria-label|data-tooltip|alt|label)="([^"]*)"/g)) if (letra.test(x[1].replace(/\u0000/g, "")) && !visto(lee(f), x.index)) fijos.push([linea(t, x.index), x[1].replace(/\u0000+/g, "…")]);
+  if (fijos.length) { fijos.sort((a, b) => a[0] - b[0]); avisos.push(`${f}: ${fijos.length} textos fijos sin {{localize}}, el primero en la línea ${fijos[0][0]}: «${fijos[0][1].slice(0, 50)}»`); }
+}
+for (const f of codigo) {
+  const t = lee(f), fijos = [];
+  const re = /(?:notifications\.(?:info|warn|error)\(\s*|\b(?:label|title|hint|name|content|placeholder|flavor|tooltip)\s*:\s*)(["'`])((?:(?!\1)[^\\\n]|\\.)*)\1/g;
+  const datos = /registraDatos\(/.test(t);   // sus constantes se traducen en i18nInit
+  for (const x of t.matchAll(re)) { if (datos && !/notifications/.test(x[0])) continue; const c = x[2].replace(/\$\{[^}]*\}/g, ""); if (/[áéíóúñ¿¡]/i.test(c) || (/\s/.test(c.trim()) && /\b(el|la|los|las|de|del|un|una|no|se|con|para|por|en|que|y|al|tu|su|sin)\b/i.test(c))) if (!visto(t, x.index)) fijos.push([linea(t, x.index), x[2]]); }
+  if (fijos.length) avisos.push(`${f}: ${fijos.length} textos visibles fijos en el código, el primero en la línea ${fijos[0][0]}: «${fijos[0][1].slice(0, 50)}». Pásalos por game.i18n (t() de module/i18n.mjs)`);
+}
+
 /* ---- Trampas de Foundry ---- */
 const v14 = Number(String(m.compatibility?.verified ?? 0).split(".")[0]) >= 14;
 busca([...codigo, ...vistas], /<[^<>]*\bdata-action=["']tab["'][^<>]*>/g, (f, n, x) => { if (!/data-group/.test(x[0])) errores.push(`${f}:${n}: data-action="tab" sin data-group; Foundry reserva esa acción`); });
@@ -100,9 +118,15 @@ for (const [f, l] of chica) avisos.push(`${f}: texto por debajo de 11 px en ${l.
 busca(estilos, /font(?:-family)?:[^;{}]*Font Awesome 6[^;{}]*/g, (f, n, x) => { if (!/Font Awesome 7|var\(/.test(x[0])) avisos.push(`${f}:${n}: Font Awesome 6 fijo; Foundry 14 trae la 7 y el icono sale como un cuadrado`); });
 
 const ids = [m.id, ...codigo.flatMap(f => [...lee(f).matchAll(/classes:\s*\[\s*["'`]([\w-]+)/g)].map(x => x[1]))];
-busca(estilos, /^\s*\.([\w-]+) button\s*(?:,[^{]*)?\{[^}]*\bfont(?:-family)?:/gm, (f, n, x, t) => {
-  if (ids.includes(x[1]) && !/header-control[^{}]*\{[^}]*font(?:-family)?:/.test(t)) avisos.push(`${f}:${n + (x[0].match(/^\s*\n/)?.[0].split("\n").length - 1 || 0)}: «.${x[1]} button» cambia la fuente también en la barra de la ventana y sus iconos pueden salir en blanco; limítalo a .window-content`);
+busca(estilos, /([^{}]+)\{[^{}]*\bfont(?:-family)?:[^{}]*\}/g, (f, n, x, t) => {
+  if (/header-control[^{}]*\{[^}]*font(?:-family)?:/.test(t)) return;
+  // «.mi-sistema button» o «.mi-sistema.hoja :is(button, input)», sin nada en medio que lo limite al contenido.
+  const sel = x[1].replace(/\/\*[\s\S]*?\*\//g, "").trim(), c = sel.match(/(?:^|,)\s*((?:\.[\w-]+)+)\s+(?::(?:is|where)\([^)]*\bbutton\b(?!\.)[^)]*\)|button)\s*(?=,|$)/)?.[1];
+  if (c && c.slice(1).split(".").some(k => ids.includes(k))) avisos.push(`${f}:${n + (x[0].length - x[0].trimStart().length && x[0].slice(0, x[0].length - x[0].trimStart().length).split("\n").length - 1)}: «${sel.slice(0, 60)}» cambia la fuente también en la barra de la ventana y sus iconos pueden salir en blanco; limítalo a .window-content`);
 });
+if (vistas.some(f => /<prose-mirror[^>]*\btoggled\b/.test(lee(f))) && !estilos.some(f => /prose-mirror\.inactive|prose-mirror:not\(\.active\)/.test(lee(f)))) avisos.push("hay <prose-mirror toggled> sin estilo para prose-mirror.inactive: un texto largo sale en un recuadro con su propio scroll");
+busca(vistas.filter(f => !/chat|tarjeta|card/i.test(f)), /<details(?![^>]*(?:data-sync|data-\w+=))[^>]*>/g, (f, n) => avisos.push(`${f}:${n}: <details> sin data-sync: se cierra solo cada vez que la ventana se vuelve a pintar`));
+if (/\bwhisper:/.test(todo) && /ChatMessage\.applyMode\(/.test(todo) && !/whisper\??\.length/.test(todo)) avisos.push("applyMode pisa el whisper del mensaje: con el chat en público, los susurros salen a la vista de todos. No lo apliques si el mensaje ya trae destinatarios");
 
 /* ---- Repositorio ---- */
 if (hay(".gitignore") && /^packs\/?\s*$/m.test(lee(".gitignore"))) avisos.push(".gitignore: «packs/» sin barra delante ignora también src/packs; escribe «/packs/»");

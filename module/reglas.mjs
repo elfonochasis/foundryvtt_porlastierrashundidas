@@ -1,5 +1,6 @@
 /** Cálculos puros del manual, sin Foundry. */
 import * as C from "./config.mjs";
+import { t } from "./i18n.mjs";
 
 export const signo = n => (n < 0 ? `−${-n}` : `+${n}`);
 export const suma = l => l.reduce((s, [, v]) => s + v, 0);
@@ -13,7 +14,7 @@ export const dados = dg => Math.max(1, parseInt(dg) || 1);
 export function clase(s) {
   if (s.clase !== "medida") return C.CLASES[s.clase] ?? null;
   const m = s.medida;
-  return { n: [m.nombre || "Clase a medida", m.nombre || "Custom class"], dg: Number(m.dg), ini: m.ini, peso: m.peso, ataque: m.ataque, salva: m.salva, px: m.px, rasgos: Object.keys(C.RASGOS).filter(k => m[k]), magia: Object.keys(C.MAGIAS).filter(k => m[k]), buena: { guerrero: "fortaleza", picaro: "reflejos", mago: "voluntad" }[m.salva], glifo: "skills", pag: 49 };
+  return { n: [m.nombre || t("porlastierrashundidas.UI.ClaseAMedida"), m.nombre || t("porlastierrashundidas.UI.CustomClass")], dg: Number(m.dg), ini: m.ini, peso: m.peso, ataque: m.ataque, salva: m.salva, px: m.px, rasgos: Object.keys(C.RASGOS).filter(k => m[k]), magia: Object.keys(C.MAGIAS).filter(k => m[k]), buena: { guerrero: "fortaleza", picaro: "reflejos", mago: "voluntad" }[m.salva], glifo: "skills", pag: 49 };
 }
 /** Número de cada salvación: cinco (9) o las tres simplificadas (47). */
 export function salvaciones(tabla, buena, nivel, simples) {

@@ -1,3 +1,4 @@
+import { registraDatos } from "./i18n.mjs";
 /** Datos de reglas. Los textos van en pares [español, inglés]; entre paréntesis, la página impresa del manual. */
 export const ID = "porlastierrashundidas";
 export const RUTA = `systems/${ID}`;
@@ -6,9 +7,12 @@ export const slug = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036
 /** Lengua de la interfaz: español (y catalán, gallego...) o inglés. */
 export const enIngles = () => !/^(es|ca|gl|eu|ast)/.test(globalThis.game?.i18n?.lang ?? "es");
 /** Elige la lengua de un par. */
-export const L = p => (Array.isArray(p) ? p[enIngles() ? 1 : 0] : p ?? "");
+/** Hash del texto español de un par [español, inglés]: su clave es «porlastierrashundidas.Par.<hash>» en lang/*.json. */
+const hashPar = s => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
+const parTraducido = p => { const k = `porlastierrashundidas.Par.${hashPar(p[0])}`; return globalThis.game?.i18n?.has?.(k, false) ? game.i18n.localize(k) : null; };
+export const L = p => (Array.isArray(p) && parTraducido(p)) || (Array.isArray(p) ? p[enIngles() ? 1 : 0] : p ?? "");
 /** Texto de la interfaz en las dos lenguas. */
-export const t = (es, en) => (enIngles() ? en : es);
+export const t = (es, en) => parTraducido([es, en]) ?? (enIngles() ? en : es);
 /** Compendio en la lengua de la interfaz. */
 export const compendio = n => game.packs.get(`${ID}.${n}${enIngles() ? "-en" : ""}`);
 export const ajuste = k => game.settings.get(ID, k);
@@ -120,3 +124,5 @@ export const HABILIDADES = { alerta: ["Alerta", "Alertness"], atletismo: ["Atlet
 /** Glifos de game-icons.net. */
 export const GLIFO_HAB = { alerta: "eye-target", atletismo: "run", cerraduras: "lockpicks", animales: "horse-head", buscar: "magnifying-glass", carpinteria: "hand-saw", carterismo: "snatch", caza: "deer-track", cocinar: "camp-cooking-pot", conocimiento: "scroll-unfurled", cosmico: "star-swirl", direccion: "compass", disfraz: "domino-mask", engano: "double-face-mask", estrategia: "chess-knight", etiqueta: "ample-dress", folclore: "campfire", forja: "anvil", gemas: "cut-diamond", geografia: "treasure-map", herboristeria: "herbs-bundle", historia: "stone-tablet", intimidacion: "angry-eyes", investigacion: "book-pile", mando: "bugle-call", mendigar: "receive-money", montanismo: "mountain-climbing", montar: "cavalry", navegar: "ship-wheel", rastrear: "footprint", rebuscar: "chest", regatear: "trade", religioso: "ionic-column", rumores: "conversation", sanacion: "healing", secretos: "evil-book", sigilo: "cloaked-figure-on-horseback", supervivencia: "camping-tent", tactica: "battle-gear", tasar: "gems", trampas: "wolf-trap" };
 export const GLIFO_ATRIBUTO = { fue: "biceps", des: "acrobatic", con: "heart-organ", int: "brain", sab: "owl", car: "imperial-crown" };
+
+registraDatos({ FUEGOS });
